@@ -6,7 +6,7 @@ Documentation       Page Object for the "Horizontal Slider" page. Groups the bus
 *** Variables ***
 ${SLIDER_URL}               https://the-internet.herokuapp.com/horizontal_slider
 ${SLIDER_INPUT}             input[type="range"]
-${SLIDER_VALUE}             #range
+${SLIDER_VALUE}             \#range
 # The slider has step=0.5, so two ArrowRight presses advance it by one whole unit.
 ${SLIDER_PRESSES_PER_UNIT}  ${2}
 

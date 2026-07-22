@@ -13,7 +13,7 @@ Open Download Page
     [Documentation]    Precondition. Opens the File Download page (with downloads enabled) and verifies
     ...    the download links are visible.
     Open Website With Downloads    ${DOWNLOAD_URL}
-    Wait For Elements State    ${DL_LINKS}    visible
+    Wait For Elements State    ${DL_LINKS} >> nth=0    visible
 
 Choose Random Download Link
     [Documentation]    Picks a random file link on the page and returns its displayed filename, so the

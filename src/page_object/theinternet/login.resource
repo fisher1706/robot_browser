@@ -5,8 +5,8 @@ Documentation       Page Object for the "The Internet" login page. Groups the bu
 
 *** Variables ***
 ${TI_LOGIN_URL}             https://the-internet.herokuapp.com/login
-${TI_USERNAME_INPUT}        #username
-${TI_PASSWORD_INPUT}        #password
+${TI_USERNAME_INPUT}        \#username
+${TI_PASSWORD_INPUT}        \#password
 
 
 *** Keywords ***

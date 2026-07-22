@@ -5,7 +5,7 @@ Documentation       Page Object for the "Basic Auth" page. Groups the business k
 
 *** Variables ***
 ${BASIC_AUTH_URL}           https://the-internet.herokuapp.com/basic_auth
-${BA_SUCCESS_MESSAGE}       #content p
+${BA_SUCCESS_MESSAGE}       \#content p
 
 
 *** Keywords ***

@@ -5,8 +5,8 @@ Documentation       Page Object for the "Key Presses" page. Groups the business 
 
 *** Variables ***
 ${KEY_PRESSES_URL}          https://the-internet.herokuapp.com/key_presses
-${KP_INPUT}                 #target
-${KP_RESULT}                #result
+${KP_INPUT}                 \#target
+${KP_RESULT}                \#result
 
 
 *** Keywords ***

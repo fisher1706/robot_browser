@@ -6,7 +6,7 @@ Documentation       Page Object for the "Status Codes" page. Groups the business
 *** Variables ***
 ${STATUS_CODES_URL}         https://the-internet.herokuapp.com/status_codes
 ${SC_LINKS}                 .example a
-${SC_RESULT}                #content .example p
+${SC_RESULT}                \#content .example p
 
 
 *** Keywords ***
@@ -14,7 +14,7 @@ Open Status Codes Page
     [Documentation]    Precondition. Opens the Status Codes page and verifies the status-code links are
     ...    visible.
     Open Website    ${STATUS_CODES_URL}
-    Wait For Elements State    ${SC_LINKS}    visible
+    Wait For Elements State    ${SC_LINKS} >> nth=0    visible
 
 Choose Random Status Code
     [Documentation]    Returns a random status code from the configured list, so the test can store it

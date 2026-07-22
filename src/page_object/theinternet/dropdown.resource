@@ -5,7 +5,7 @@ Documentation       Page Object for the "Dropdown" page. Groups the business key
 
 *** Variables ***
 ${DROPDOWN_URL}             https://the-internet.herokuapp.com/dropdown
-${DD_SELECT}                #dropdown
+${DD_SELECT}                \#dropdown
 
 
 *** Keywords ***

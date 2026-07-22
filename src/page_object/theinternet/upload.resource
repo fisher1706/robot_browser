@@ -5,12 +5,12 @@ Documentation       Page Object for the "File Upload" page. Groups the business 
 
 *** Variables ***
 ${UPLOAD_URL}               https://the-internet.herokuapp.com/upload
-${UP_FILE_INPUT}            #file-upload
-${UP_SUBMIT}                #file-submit
-${UP_RESULT}                #uploaded-files
+${UP_FILE_INPUT}            \#file-upload
+${UP_SUBMIT}                \#file-submit
+${UP_RESULT}                \#uploaded-files
 # Dropzone appends a hidden file input to the DOM; setting files on it emulates a drag & drop upload.
 ${UP_DROPZONE_INPUT}        .dz-hidden-input
-${UP_DROPZONE_FILENAME}     #drag-drop-upload .dz-filename
+${UP_DROPZONE_FILENAME}     \#drag-drop-upload .dz-filename
 
 
 *** Keywords ***

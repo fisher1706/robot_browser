@@ -5,8 +5,8 @@ Documentation       Page Object for the "Checkboxes" page. Groups the business k
 
 *** Variables ***
 ${CHECKBOXES_URL}           https://the-internet.herokuapp.com/checkboxes
-${CB_FIRST}                 #checkboxes input >> nth=0
-${CB_SECOND}                #checkboxes input >> nth=1
+${CB_FIRST}                 \#checkboxes input >> nth=0
+${CB_SECOND}                \#checkboxes input >> nth=1
 
 
 *** Keywords ***

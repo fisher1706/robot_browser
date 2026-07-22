@@ -38,7 +38,9 @@ Open Website With Basic Auth
     [Documentation]    As `Open Website`, but supplies HTTP Basic Auth credentials to the browser
     ...    context so that protected resources are reachable without interacting with a native dialog.
     [Arguments]    ${url}    ${username}    ${password}
-    ${credentials}=    Create Dictionary    username=${username}    password=${password}
+    # Values are passed as $var placeholders so the Browser Library resolves them internally without
+    # spoiling the credentials in the log (direct dict values are rejected by the secret guard).
+    ${credentials}=    Create Dictionary    username=$username    password=$password
     New Browser    ${BROWSER}    headless=${HEADLESS}
     New Context    httpCredentials=${credentials}
     New Page    ${url}

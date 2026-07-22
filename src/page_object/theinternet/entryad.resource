@@ -5,9 +5,9 @@ Documentation       Page Object for the "Entry Ad" page. Groups the business key
 
 *** Variables ***
 ${ENTRY_AD_URL}             https://the-internet.herokuapp.com/entry_ad
-${EA_MODAL}                 #modal
+${EA_MODAL}                 \#modal
 ${EA_CLOSE}                 .modal-footer p
-${EA_RESTART}               #restart-ad
+${EA_RESTART}               \#restart-ad
 
 
 *** Keywords ***

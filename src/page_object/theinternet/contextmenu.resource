@@ -6,7 +6,7 @@ Documentation       Page Object for the "Context Menu" page. Groups the business
 
 *** Variables ***
 ${CONTEXT_MENU_URL}         https://the-internet.herokuapp.com/context_menu
-${CM_HOTSPOT}               #hot-spot
+${CM_HOTSPOT}               \#hot-spot
 ${CM_ALERT_TEXT}            You selected a context menu
 
 
