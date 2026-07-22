@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.12.3 on linux)" generated="2026-07-21T12:27:13.994556" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/home/oleg/PyCharmProjects/robot_browser/tests">
+<suite id="s1-s1" name="Basic Automate" source="/home/oleg/PyCharmProjects/robot_browser/tests/basic_automate.robot">
+<test id="s1-s1-t1" name="Open Browser Page" line="23">
+<kw name="Open Webpage">
+<kw name="Open Browser" owner="Browser">
+<msg time="2026-07-21T12:27:14.089151" level="WARN">Open Browser is for quick experimentation and debugging only. Use New Page for production.</msg>
+<msg time="2026-07-21T12:27:14.089374" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/07_21_2026___12_27_13/browser/traces/temp/74c75bcf-dd65-4933-9e72-5c2d019220f7"}</msg>
+<msg time="2026-07-21T12:27:14.092527" level="INFO">Starting Browser process /home/oleg/PyCharmProjects/robot_browser/.venv/lib/python3.12/site-packages/Browser/wrapper/index.js using at 127.0.0.1:37075</msg>
+<msg time="2026-07-21T12:27:14.581952" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/07_21_2026___12_27_13/browser/traces/temp/74c75bcf-dd65-4933-9e72-5c2d019220f7"}</msg>
+<msg time="2026-07-21T12:27:14.582976" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": true,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-21T12:27:14.609669" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-21T12:27:14.609734" level="INFO">{'acceptDownloads': True, 'bypassCSP': True, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<msg time="2026-07-21T12:27:15.606520" level="INFO">Successfully initialized new page object and opened url: https://marketsquare.github.io/robotframework-browser/Browser.html</msg>
+<arg>${URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Opens a new browser instance. Use this keyword for quick experiments or debugging sessions.</doc>
+<status status="PASS" start="2026-07-21T12:27:14.088821" elapsed="1.517864"/>
+</kw>
+<status status="PASS" start="2026-07-21T12:27:14.088393" elapsed="1.518408"/>
+</kw>
+<kw name="Search Keyword">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-21T12:27:15.607752" level="INFO">Fills the text 'Download' in the given field.</msg>
+<arg>${SEARCH_FIELD}</arg>
+<arg>Download</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-21T12:27:15.607349" elapsed="0.034808"/>
+</kw>
+<status status="PASS" start="2026-07-21T12:27:15.606996" elapsed="0.035341"/>
+</kw>
+<kw name="Click Keyword">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-21T12:27:15.643495" level="INFO">Clicks the element '//*[@id="keyword-shortcuts-container"]/li[16]/a'.</msg>
+<arg>${CLICK_BROWSER_KEYWORD}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-21T12:27:15.643001" elapsed="0.050035"/>
+</kw>
+<status status="PASS" start="2026-07-21T12:27:15.642629" elapsed="0.050516"/>
+</kw>
+<msg time="2026-07-21T12:27:15.704096" level="INFO">Switching context to context=30ffa3d7-6b32-46d0-b0c4-3397fb0e9377 in CURRENT</msg>
+<msg time="2026-07-21T12:27:15.708147" level="INFO">Successfully changed active context: context=30ffa3d7-6b32-46d0-b0c4-3397fb0e9377</msg>
+<msg time="2026-07-21T12:27:15.731777" level="INFO">Successfully closed Context</msg>
+<status status="PASS" start="2026-07-21T12:27:14.087958" elapsed="1.605349"/>
+</test>
+<doc>This is a basic Robot Framework test suite that demonstrates the use of keywords and test cases.</doc>
+<status status="PASS" start="2026-07-21T12:27:14.013201" elapsed="1.719810"/>
+</suite>
+<suite id="s1-s2" name="Test" source="/home/oleg/PyCharmProjects/robot_browser/tests/test.robot">
+<test id="s1-s2-t1" name="Example Test" line="5">
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-21T12:27:16.292875" level="INFO">Successfully initialized new page object and opened url: https://playwright.dev</msg>
+<msg time="2026-07-21T12:27:16.292980" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>https://playwright.dev</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-21T12:27:15.765339" elapsed="0.527935"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-21T12:27:16.360553" level="INFO">Text: ['Playwright enables reliable web automation for testing, scripting, and AI\xa0agents.']</msg>
+<arg>h1</arg>
+<arg>contains</arg>
+<arg>Playwright</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-21T12:27:16.293730" elapsed="0.066975"/>
+</kw>
+<msg time="2026-07-21T12:27:16.370430" level="INFO">Switching context to context=92e32f66-babd-4eaa-9a32-34730f64f235 in CURRENT</msg>
+<msg time="2026-07-21T12:27:16.375034" level="INFO">Successfully changed active context: context=92e32f66-babd-4eaa-9a32-34730f64f235</msg>
+<msg time="2026-07-21T12:27:16.383555" level="INFO">Successfully closed Context</msg>
+<status status="PASS" start="2026-07-21T12:27:15.761731" elapsed="0.599247"/>
+</test>
+<status status="PASS" start="2026-07-21T12:27:15.750456" elapsed="0.633970"/>
+</suite>
+<status status="PASS" start="2026-07-21T12:27:13.995080" elapsed="2.400458"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="2" fail="0" skip="0">Tests</stat>
+<stat name="Basic Automate" id="s1-s1" pass="1" fail="0" skip="0">Tests.Basic Automate</stat>
+<stat name="Test" id="s1-s2" pass="1" fail="0" skip="0">Tests.Test</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-07-21T12:27:14.089151" level="WARN">Open Browser is for quick experimentation and debugging only. Use New Page for production.</msg>
+</errors>
+</robot>
