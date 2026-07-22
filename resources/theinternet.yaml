@@ -1,0 +1,19 @@
+# Business test data for the "The Internet" (herokuapp) portal.
+# Flat structure (max two nesting levels) as required by the guidelines.
+login_username: tomsmith
+login_password: SuperSecretPassword!
+auth_username: admin
+auth_password: admin
+dropdown_option_one: Option 1
+dropdown_option_two: Option 2
+key_word_one: supercalifragilistichespiralidoso
+key_last_one: O
+key_word_two: supercalifragilis
+key_last_two: S
+slider_min: 1
+slider_max: 5
+status_codes:
+  - "200"
+  - "301"
+  - "404"
+  - "500"

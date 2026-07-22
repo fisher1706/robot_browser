@@ -1,0 +1,8 @@
+# Business test data for the SauceDemo portal.
+# Flat structure (max two nesting levels) as required by the guidelines.
+valid_username: standard_user
+blocked_username: locked_out_user
+password: secret_sauce
+product_one: Sauce Labs Backpack
+product_two: Sauce Labs Bike Light
+expected_cart_count: "2"
