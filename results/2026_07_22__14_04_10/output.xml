@@ -1,0 +1,3417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.12.3 on linux)" generated="2026-07-22T14:04:10.632841" rpa="false" schemaversion="5">
+<suite id="s1" name="Test" source="/home/oleg/PyCharmProjects/robot_browser/test">
+<suite id="s1-s1" name="Saucedemo" source="/home/oleg/PyCharmProjects/robot_browser/test/saucedemo.robot">
+<test id="s1-s1-t1" name="Valid Login With Standard User" line="11">
+<kw name="Open SauceDemo Login Page" owner="login" type="SETUP">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:04:10.759101" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/2165659d-da41-4e13-8f84-019fd1c20540"}</msg>
+<msg time="2026-07-22T14:04:10.771911" level="INFO">Starting Browser process /home/oleg/PyCharmProjects/robot_browser/.venv/lib/python3.12/site-packages/Browser/wrapper/index.js using at 127.0.0.1:36627</msg>
+<msg time="2026-07-22T14:04:11.356266" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/2165659d-da41-4e13-8f84-019fd1c20540"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:10.758710" elapsed="0.597724"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:04:11.357617" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:04:11.368211" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:04:11.368284" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:11.356645" elapsed="0.011718"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:04:12.267830" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:04:11.368559" elapsed="0.899429"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:04:12.268536" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:04:12.273447" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.268171" elapsed="0.005428"/>
+</kw>
+<arg>${SAUCEDEMO_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:04:10.758063" elapsed="1.515667"/>
+</kw>
+<kw name="Verify Login Page Is Visible" owner="login">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:12.312524" level="INFO">Waited for Element with selector [data-test="login-button"] at state visible</msg>
+<arg>${SD_LOGIN_BUTTON}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.274265" elapsed="0.038541"/>
+</kw>
+<doc>Functional verification that the login form (Login button) is rendered.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.273940" elapsed="0.039090"/>
+</kw>
+<doc>Precondition. Opens the SauceDemo portal on the login page and verifies the
+login form is visible.
+Business steps: launch browser -&gt; navigate to login URL -&gt; confirm login form displayed.</doc>
+<status status="PASS" start="2026-07-22T14:04:10.757290" elapsed="1.555864"/>
+</kw>
+<kw name="Enter Username" owner="login">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-22T14:04:12.315149" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>${SD_USERNAME_INPUT}</arg>
+<arg>${username}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.314787" elapsed="0.018153"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2026-07-22T14:04:12.363843" level="INFO">Property: 'standard_user'</msg>
+<arg>${SD_USERNAME_INPUT}</arg>
+<arg>value</arg>
+<arg>==</arg>
+<arg>${username}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.333072" elapsed="0.030874"/>
+</kw>
+<arg>${valid_username}</arg>
+<doc>Types ${username} into the username field and verifies the field is populated
+with the expected value.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.314513" elapsed="0.049520"/>
+</kw>
+<kw name="Enter Password" owner="login">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-22T14:04:12.365139" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>${SD_PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.364669" elapsed="0.012956"/>
+</kw>
+<kw name="Verify Password Is Masked" owner="login">
+<kw name="Get Attribute" owner="Browser">
+<msg time="2026-07-22T14:04:12.391874" level="INFO">Attribute is: 'password'</msg>
+<arg>${SD_PASSWORD_INPUT}</arg>
+<arg>type</arg>
+<arg>==</arg>
+<arg>password</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the HTML ``attribute`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.378094" elapsed="0.013853"/>
+</kw>
+<doc>Functional verification that the password field masks its content.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.377851" elapsed="0.014165"/>
+</kw>
+<arg>${password}</arg>
+<doc>Types secret_sauce into the password field and verifies the value stays masked
+(the input keeps type=password, so characters are never shown in clear text).</doc>
+<status status="PASS" start="2026-07-22T14:04:12.364290" elapsed="0.027753"/>
+</kw>
+<kw name="Submit Login" owner="login">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:04:12.392747" level="INFO">Clicks the element '[data-test="login-button"]'.</msg>
+<arg>${SD_LOGIN_BUTTON}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.392392" elapsed="0.066732"/>
+</kw>
+<kw name="Verify Products Page Is Visible" owner="products">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:12.467276" level="INFO">Waited for Element with selector .inventory_list at state visible</msg>
+<arg>${SD_INVENTORY_LIST}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.459698" elapsed="0.007766"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:04:12.487479" level="INFO">Text: ['Products']</msg>
+<arg>${SD_PAGE_TITLE}</arg>
+<arg>==</arg>
+<arg>Products</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.467704" elapsed="0.019845"/>
+</kw>
+<doc>Functional verification that the products list is displayed and the page title
+reads "Products".</doc>
+<status status="PASS" start="2026-07-22T14:04:12.459360" elapsed="0.028254"/>
+</kw>
+<doc>Transition keyword (login -&gt; products). Clicks the Login button and verifies
+the redirect to the products page succeeded (delegated to the Products page object).</doc>
+<status status="PASS" start="2026-07-22T14:04:12.392151" elapsed="0.095492"/>
+</kw>
+<kw name="Verify Products Page Is Visible" owner="products">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:12.495201" level="INFO">Waited for Element with selector .inventory_list at state visible</msg>
+<arg>${SD_INVENTORY_LIST}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.487949" elapsed="0.007335"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:04:12.509633" level="INFO">Text: ['Products']</msg>
+<arg>${SD_PAGE_TITLE}</arg>
+<arg>==</arg>
+<arg>Products</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.495433" elapsed="0.014272"/>
+</kw>
+<doc>Functional verification that the products list is displayed and the page title
+reads "Products".</doc>
+<status status="PASS" start="2026-07-22T14:04:12.487757" elapsed="0.022022"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:04:12.536054" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.510326" elapsed="0.025884"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.509992" elapsed="0.026336"/>
+</kw>
+<doc>Verifies the standard user can log in and reach the products page.
+Precondition keyword: `Open SauceDemo Login Page`.</doc>
+<tag>saucedemo</tag>
+<status status="PASS" start="2026-07-22T14:04:10.756836" elapsed="1.779555"/>
+</test>
+<test id="s1-s1-t2" name="Add Two Products To Cart" line="21">
+<kw name="Log In As Standard User" owner="login" type="SETUP">
+<kw name="Open SauceDemo Login Page" owner="login">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:04:12.549705" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/1832e9a2-8f1c-4d60-a345-4a46801c212d"}</msg>
+<msg time="2026-07-22T14:04:12.600181" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/1832e9a2-8f1c-4d60-a345-4a46801c212d"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.549258" elapsed="0.051054"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:04:12.601463" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:04:12.610389" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:04:12.610474" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.600520" elapsed="0.010023"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:04:13.544135" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.610715" elapsed="0.933556"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:04:13.544824" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:04:13.547239" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.544438" elapsed="0.002928"/>
+</kw>
+<arg>${SAUCEDEMO_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.549089" elapsed="0.998395"/>
+</kw>
+<kw name="Verify Login Page Is Visible" owner="login">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:13.584954" level="INFO">Waited for Element with selector [data-test="login-button"] at state visible</msg>
+<arg>${SD_LOGIN_BUTTON}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.548041" elapsed="0.037028"/>
+</kw>
+<doc>Functional verification that the login form (Login button) is rendered.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.547720" elapsed="0.037425"/>
+</kw>
+<doc>Precondition. Opens the SauceDemo portal on the login page and verifies the
+login form is visible.
+Business steps: launch browser -&gt; navigate to login URL -&gt; confirm login form displayed.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.548383" elapsed="1.036793"/>
+</kw>
+<kw name="Enter Username" owner="login">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-22T14:04:13.586245" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>${SD_USERNAME_INPUT}</arg>
+<arg>${username}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.585932" elapsed="0.015021"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2026-07-22T14:04:13.626503" level="INFO">Property: 'standard_user'</msg>
+<arg>${SD_USERNAME_INPUT}</arg>
+<arg>value</arg>
+<arg>==</arg>
+<arg>${username}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.601115" elapsed="0.025471"/>
+</kw>
+<arg>${valid_username}</arg>
+<doc>Types ${username} into the username field and verifies the field is populated
+with the expected value.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.585709" elapsed="0.040955"/>
+</kw>
+<kw name="Enter Password" owner="login">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-22T14:04:13.627332" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>${SD_PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.627071" elapsed="0.011980"/>
+</kw>
+<kw name="Verify Password Is Masked" owner="login">
+<kw name="Get Attribute" owner="Browser">
+<msg time="2026-07-22T14:04:13.654700" level="INFO">Attribute is: 'password'</msg>
+<arg>${SD_PASSWORD_INPUT}</arg>
+<arg>type</arg>
+<arg>==</arg>
+<arg>password</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the HTML ``attribute`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.639653" elapsed="0.015115"/>
+</kw>
+<doc>Functional verification that the password field masks its content.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.639361" elapsed="0.015466"/>
+</kw>
+<arg>${password}</arg>
+<doc>Types secret_sauce into the password field and verifies the value stays masked
+(the input keeps type=password, so characters are never shown in clear text).</doc>
+<status status="PASS" start="2026-07-22T14:04:13.626854" elapsed="0.028001"/>
+</kw>
+<kw name="Submit Login" owner="login">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:04:13.655375" level="INFO">Clicks the element '[data-test="login-button"]'.</msg>
+<arg>${SD_LOGIN_BUTTON}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.655137" elapsed="0.066384"/>
+</kw>
+<kw name="Verify Products Page Is Visible" owner="products">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:13.728455" level="INFO">Waited for Element with selector .inventory_list at state visible</msg>
+<arg>${SD_INVENTORY_LIST}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.722002" elapsed="0.006562"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:04:13.743865" level="INFO">Text: ['Products']</msg>
+<arg>${SD_PAGE_TITLE}</arg>
+<arg>==</arg>
+<arg>Products</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.728700" elapsed="0.015228"/>
+</kw>
+<doc>Functional verification that the products list is displayed and the page title
+reads "Products".</doc>
+<status status="PASS" start="2026-07-22T14:04:13.721743" elapsed="0.022246"/>
+</kw>
+<doc>Transition keyword (login -&gt; products). Clicks the Login button and verifies
+the redirect to the products page succeeded (delegated to the Products page object).</doc>
+<status status="PASS" start="2026-07-22T14:04:13.654957" elapsed="0.089060"/>
+</kw>
+<doc>Reusable business precondition. Performs a full valid login with the standard
+user and leaves the browser on the products page.
+Business steps: open login page -&gt; enter username -&gt; enter password -&gt; submit login.</doc>
+<status status="PASS" start="2026-07-22T14:04:12.548093" elapsed="1.195957"/>
+</kw>
+<kw name="Add Product To Cart" owner="products">
+<kw name="Replace String" owner="String">
+<msg time="2026-07-22T14:04:13.744948" level="INFO">${button} = .inventory_item:has(.inventory_item_name:text-is("Sauce Labs Backpack")) &gt;&gt; button</msg>
+<var>${button}</var>
+<arg>${SD_ITEM_BUTTON}</arg>
+<arg>{name}</arg>
+<arg>${name}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.744795" elapsed="0.000170"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:04:13.745248" level="INFO">Clicks the element '.inventory_item:has(.inventory_item_name:text-is("Sauce Labs Backpack")) &gt;&gt; button'.</msg>
+<arg>${button}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.745031" elapsed="0.044491"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:04:13.807030" level="INFO">Text: ['Remove']</msg>
+<arg>${button}</arg>
+<arg>==</arg>
+<arg>Remove</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.789664" elapsed="0.017479"/>
+</kw>
+<arg>${product_one}</arg>
+<doc>Adds the product named ${name} to the cart and verifies its button switched to
+"Remove", confirming the product was added.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.744534" elapsed="0.062715"/>
+</kw>
+<kw name="Add Product To Cart" owner="products">
+<kw name="Replace String" owner="String">
+<msg time="2026-07-22T14:04:13.808493" level="INFO">${button} = .inventory_item:has(.inventory_item_name:text-is("Sauce Labs Bike Light")) &gt;&gt; button</msg>
+<var>${button}</var>
+<arg>${SD_ITEM_BUTTON}</arg>
+<arg>{name}</arg>
+<arg>${name}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.808238" elapsed="0.000286"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:04:13.808991" level="INFO">Clicks the element '.inventory_item:has(.inventory_item_name:text-is("Sauce Labs Bike Light")) &gt;&gt; button'.</msg>
+<arg>${button}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.808636" elapsed="0.045340"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:04:13.867631" level="INFO">Text: ['Remove']</msg>
+<arg>${button}</arg>
+<arg>==</arg>
+<arg>Remove</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.854139" elapsed="0.013561"/>
+</kw>
+<arg>${product_two}</arg>
+<doc>Adds the product named ${name} to the cart and verifies its button switched to
+"Remove", confirming the product was added.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.807913" elapsed="0.059847"/>
+</kw>
+<kw name="Verify Cart Item Count" owner="products">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:04:13.880850" level="INFO">Text: ['2']</msg>
+<arg>${SD_CART_BADGE}</arg>
+<arg>==</arg>
+<arg>${count}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.868376" elapsed="0.012543"/>
+</kw>
+<arg>${expected_cart_count}</arg>
+<doc>Verifies the shopping-cart badge shows ${count} items.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.868163" elapsed="0.012821"/>
+</kw>
+<kw name="Open Cart" owner="products">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:04:13.881590" level="INFO">Clicks the element '.shopping_cart_link'.</msg>
+<arg>${SD_CART_LINK}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.881268" elapsed="0.026478"/>
+</kw>
+<kw name="Verify Cart Page Is Visible" owner="cart">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:13.913258" level="INFO">Waited for Element with selector .cart_list at state visible</msg>
+<arg>${SD_CART_LIST}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.908186" elapsed="0.005216"/>
+</kw>
+<doc>Functional verification that the cart page (cart list) is displayed.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.907919" elapsed="0.005566"/>
+</kw>
+<doc>Transition keyword (products -&gt; cart). Opens the shopping cart and verifies the
+cart page is shown (delegated to the Cart page object).</doc>
+<status status="PASS" start="2026-07-22T14:04:13.881092" elapsed="0.032469"/>
+</kw>
+<kw name="Verify Product Is In Cart" owner="cart">
+<kw name="Replace String" owner="String">
+<msg time="2026-07-22T14:04:13.914459" level="INFO">${item} = .cart_item .inventory_item_name:text-is("Sauce Labs Backpack")</msg>
+<var>${item}</var>
+<arg>${SD_CART_ITEM_BY_NAME}</arg>
+<arg>{name}</arg>
+<arg>${name}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.914240" elapsed="0.000248"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:13.920580" level="INFO">Waited for Element with selector .cart_item .inventory_item_name:text-is("Sauce Labs Backpack") at state visible</msg>
+<arg>${item}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.914633" elapsed="0.006039"/>
+</kw>
+<arg>${product_one}</arg>
+<doc>Verifies the product named ${name} is present in the cart.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.914002" elapsed="0.006736"/>
+</kw>
+<kw name="Verify Product Is In Cart" owner="cart">
+<kw name="Replace String" owner="String">
+<msg time="2026-07-22T14:04:13.921484" level="INFO">${item} = .cart_item .inventory_item_name:text-is("Sauce Labs Bike Light")</msg>
+<var>${item}</var>
+<arg>${SD_CART_ITEM_BY_NAME}</arg>
+<arg>{name}</arg>
+<arg>${name}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.921318" elapsed="0.000185"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:13.927052" level="INFO">Waited for Element with selector .cart_item .inventory_item_name:text-is("Sauce Labs Bike Light") at state visible</msg>
+<arg>${item}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.921588" elapsed="0.005540"/>
+</kw>
+<arg>${product_two}</arg>
+<doc>Verifies the product named ${name} is present in the cart.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.921140" elapsed="0.006054"/>
+</kw>
+<kw name="Verify Cart Contains Exactly" owner="cart">
+<kw name="Get Element Count" owner="Browser">
+<arg>${SD_CART_ITEM_NAME}</arg>
+<arg>==</arg>
+<arg>${count}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.927876" elapsed="0.004733"/>
+</kw>
+<arg>${expected_cart_count}</arg>
+<doc>Verifies the cart holds exactly ${count} items (no unexpected extras).</doc>
+<status status="PASS" start="2026-07-22T14:04:13.927629" elapsed="0.005053"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:04:13.952077" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.932988" elapsed="0.019218"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.932830" elapsed="0.019464"/>
+</kw>
+<doc>Verifies two products can be added to the cart and are both present in it with
+the correct cart counter.
+Precondition keyword: `Log In As Standard User` (reuses the valid-login flow).</doc>
+<tag>saucedemo</tag>
+<status status="PASS" start="2026-07-22T14:04:12.543548" elapsed="1.408790"/>
+</test>
+<doc>SauceDemo portal test suite. Each test is atomic and independent: it opens its own
+browser session in the precondition (`[Setup]`) and closes it in the postcondition
+(`[Teardown]`). All business logic lives in the imported Page Objects; the test
+cases only describe the business flow.</doc>
+<status status="PASS" start="2026-07-22T14:04:10.655419" elapsed="3.301709"/>
+</suite>
+<suite id="s1-s2" name="Theinternet" source="/home/oleg/PyCharmProjects/robot_browser/test/theinternet.robot">
+<test id="s1-s2-t1" name="Add And Remove Element" line="11">
+<kw name="Open Add Remove Page" owner="addremove" type="SETUP">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:04:13.984753" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/5f0adc08-3ee8-4b7d-ae74-b6ed75846aaf"}</msg>
+<msg time="2026-07-22T14:04:14.026742" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/5f0adc08-3ee8-4b7d-ae74-b6ed75846aaf"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.984358" elapsed="0.042514"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:04:14.028276" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:04:14.032885" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:04:14.032942" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:14.027045" elapsed="0.005952"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:04:17.521435" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/add_remove_elements/</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:04:14.033154" elapsed="3.488498"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:04:17.522540" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:04:17.526027" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.521932" elapsed="0.004210"/>
+</kw>
+<arg>${ADD_REMOVE_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.984151" elapsed="3.542089"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:17.550102" level="INFO">Waited for Element with selector button[onclick="addElement()"] at state visible</msg>
+<arg>${AR_ADD_BUTTON}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.526417" elapsed="0.023816"/>
+</kw>
+<doc>Precondition. Opens the Add/Remove Elements page and verifies the "Add Element"
+button is visible.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.982952" elapsed="3.567448"/>
+</kw>
+<kw name="Add Element" owner="addremove">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:04:17.551237" level="INFO">Clicks the element 'button[onclick="addElement()"]'.</msg>
+<arg>${AR_ADD_BUTTON}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.550898" elapsed="0.057904"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:17.615645" level="INFO">Waited for Element with selector .added-manually at state visible</msg>
+<arg>${AR_DELETE_BUTTON}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.609018" elapsed="0.006742"/>
+</kw>
+<doc>Clicks "Add Element" and verifies a "Delete" button appears.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.550620" elapsed="0.065249"/>
+</kw>
+<kw name="Delete Element" owner="addremove">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:04:17.616828" level="INFO">Clicks the element '.added-manually'.</msg>
+<arg>${AR_DELETE_BUTTON}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.616376" elapsed="0.038554"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:17.662010" level="INFO">Waited for Element with selector .added-manually at state detached</msg>
+<arg>${AR_DELETE_BUTTON}</arg>
+<arg>detached</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.655210" elapsed="0.006923"/>
+</kw>
+<doc>Clicks "Delete" and verifies the "Delete" button is no longer present.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.616047" elapsed="0.046175"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:04:17.685731" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.662803" elapsed="0.023091"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.662479" elapsed="0.023519"/>
+</kw>
+<doc>Verifies a dynamic element can be added and then removed.
+Precondition keyword: `Open Add Remove Page`.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:04:13.979715" elapsed="3.706343"/>
+</test>
+<test id="s1-s2-t2" name="Select Dropdown Options" line="19">
+<kw name="Open Dropdown Page" owner="dropdown" type="SETUP">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:04:17.695808" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/46e7a077-259c-4ed0-824e-c9a860accd95"}</msg>
+<msg time="2026-07-22T14:04:17.742028" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/46e7a077-259c-4ed0-824e-c9a860accd95"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.695248" elapsed="0.046901"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:04:17.743816" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:04:17.748605" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:04:17.748688" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.742333" elapsed="0.006420"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:04:21.190245" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/dropdown</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.748961" elapsed="3.441643"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:04:21.191492" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:04:21.194987" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.190967" elapsed="0.004113"/>
+</kw>
+<arg>${DROPDOWN_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.694982" elapsed="3.500184"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:21.217629" level="INFO">Waited for Element with selector #dropdown at state visible</msg>
+<arg>${DD_SELECT}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.195326" elapsed="0.022450"/>
+</kw>
+<doc>Precondition. Opens the Dropdown page and verifies the select element is
+visible.</doc>
+<status status="PASS" start="2026-07-22T14:04:17.693839" elapsed="3.524050"/>
+</kw>
+<kw name="Verify No Option Selected" owner="dropdown">
+<kw name="Get Selected Options" owner="Browser">
+<msg time="2026-07-22T14:04:21.247414" level="INFO">entry {
+  label: "Please select an option"
+  selected: true
+}
+entry {
+  value: "1"
+  label: "Option 1"
+  index: 1
+}
+entry {
+  value: "2"
+  label: "Option 2"
+  index: 2
+}
+</msg>
+<arg>${DD_SELECT}</arg>
+<arg>label</arg>
+<arg>==</arg>
+<arg>Please select an option</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the specified attribute of selected options of the ``select`` element.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.218376" elapsed="0.029343"/>
+</kw>
+<doc>Verifies the default placeholder option "Please select an option" is selected.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.218081" elapsed="0.029730"/>
+</kw>
+<kw name="Select Dropdown Option" owner="dropdown">
+<kw name="Select Options By" owner="Browser">
+<msg time="2026-07-22T14:04:21.249015" level="INFO">Selects the option(s) Option 1 by attribute SelectAttribute.label from element #dropdown.</msg>
+<arg>${DD_SELECT}</arg>
+<arg>label</arg>
+<arg>${option}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Selects options from select element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.248708" elapsed="0.019104"/>
+</kw>
+<kw name="Get Selected Options" owner="Browser">
+<msg time="2026-07-22T14:04:21.284226" level="INFO">entry {
+  label: "Please select an option"
+}
+entry {
+  value: "1"
+  label: "Option 1"
+  index: 1
+  selected: true
+}
+entry {
+  value: "2"
+  label: "Option 2"
+  index: 2
+}
+</msg>
+<arg>${DD_SELECT}</arg>
+<arg>label</arg>
+<arg>==</arg>
+<arg>${option}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the specified attribute of selected options of the ``select`` element.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.267957" elapsed="0.016381"/>
+</kw>
+<arg>${dropdown_option_one}</arg>
+<doc>Selects the option labelled ${option} and verifies it becomes the selected one.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.248469" elapsed="0.035988"/>
+</kw>
+<kw name="Select Dropdown Option" owner="dropdown">
+<kw name="Select Options By" owner="Browser">
+<msg time="2026-07-22T14:04:21.285727" level="INFO">Selects the option(s) Option 2 by attribute SelectAttribute.label from element #dropdown.</msg>
+<arg>${DD_SELECT}</arg>
+<arg>label</arg>
+<arg>${option}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Selects options from select element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.285460" elapsed="0.022218"/>
+</kw>
+<kw name="Get Selected Options" owner="Browser">
+<msg time="2026-07-22T14:04:21.328504" level="INFO">entry {
+  label: "Please select an option"
+}
+entry {
+  value: "1"
+  label: "Option 1"
+  index: 1
+}
+entry {
+  value: "2"
+  label: "Option 2"
+  index: 2
+  selected: true
+}
+</msg>
+<arg>${DD_SELECT}</arg>
+<arg>label</arg>
+<arg>==</arg>
+<arg>${option}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the specified attribute of selected options of the ``select`` element.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.307823" elapsed="0.020783"/>
+</kw>
+<arg>${dropdown_option_two}</arg>
+<doc>Selects the option labelled ${option} and verifies it becomes the selected one.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.285176" elapsed="0.043502"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:04:21.347986" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.329078" elapsed="0.019038"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.328857" elapsed="0.019335"/>
+</kw>
+<doc>Verifies the dropdown starts unselected and both options can be selected.
+Precondition keyword: `Open Dropdown Page`.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:04:17.690968" elapsed="3.657262"/>
+</test>
+<test id="s1-s2-t3" name="Enter Login Credentials" line="28">
+<kw name="Open Login Page" owner="login" type="SETUP">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:04:21.359027" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/ae861c2b-f133-4074-8a30-c695d7f62214"}</msg>
+<msg time="2026-07-22T14:04:21.424916" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/ae861c2b-f133-4074-8a30-c695d7f62214"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.358274" elapsed="0.066878"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:04:21.427116" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:04:21.432971" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:04:21.433040" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.425493" elapsed="0.007600"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:04:25.998394" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/login</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.433273" elapsed="4.565286"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:04:25.999432" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:04:26.002052" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:04:25.998838" elapsed="0.003304"/>
+</kw>
+<arg>${TI_LOGIN_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.358002" elapsed="4.644216"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:26.024580" level="INFO">Waited for Element with selector #username at state visible</msg>
+<arg>${TI_USERNAME_INPUT}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.002372" elapsed="0.022314"/>
+</kw>
+<doc>Precondition. Opens the login page and verifies the username field is visible.</doc>
+<status status="PASS" start="2026-07-22T14:04:21.356814" elapsed="4.667936"/>
+</kw>
+<kw name="Enter Login Username" owner="login">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-22T14:04:26.026111" level="INFO">Fills the text 'tomsmith' in the given field.</msg>
+<arg>${TI_USERNAME_INPUT}</arg>
+<arg>${username}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.025799" elapsed="0.011911"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2026-07-22T14:04:26.065520" level="INFO">Property: 'tomsmith'</msg>
+<arg>${TI_USERNAME_INPUT}</arg>
+<arg>value</arg>
+<arg>==</arg>
+<arg>${username}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.037873" elapsed="0.027720"/>
+</kw>
+<arg>${login_username}</arg>
+<doc>Types ${username} into the username field and verifies it is populated and
+visible in clear text.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.025484" elapsed="0.040177"/>
+</kw>
+<kw name="Enter Login Password" owner="login">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-22T14:04:26.066894" level="INFO">Fills the text 'SuperSecretPassword!' in the given field.</msg>
+<arg>${TI_PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.066629" elapsed="0.009616"/>
+</kw>
+<kw name="Get Attribute" owner="Browser">
+<msg time="2026-07-22T14:04:26.089638" level="INFO">Attribute is: 'password'</msg>
+<arg>${TI_PASSWORD_INPUT}</arg>
+<arg>type</arg>
+<arg>==</arg>
+<arg>password</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the HTML ``attribute`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.076472" elapsed="0.013244"/>
+</kw>
+<arg>${login_password}</arg>
+<doc>Types ${password} into the password field and verifies the value stays masked
+(the input keeps type=password).</doc>
+<status status="PASS" start="2026-07-22T14:04:26.066354" elapsed="0.023432"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:04:26.111438" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.090210" elapsed="0.021386"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.089975" elapsed="0.021734"/>
+</kw>
+<doc>Verifies the username is populated/visible and the password is masked on the
+login form. Precondition keyword: `Open Login Page`.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:04:21.353577" elapsed="4.758179"/>
+</test>
+<test id="s1-s2-t4" name="Move Horizontal Slider" line="36">
+<kw name="Open Slider Page" owner="slider" type="SETUP">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:04:26.122830" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/f364c71e-d501-4e49-aa50-72debaa40041"}</msg>
+<msg time="2026-07-22T14:04:26.168658" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/f364c71e-d501-4e49-aa50-72debaa40041"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.122256" elapsed="0.046631"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:04:26.172563" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:04:26.178431" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:04:26.178528" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.169216" elapsed="0.009396"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:04:33.498413" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/horizontal_slider</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.178830" elapsed="7.319812"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:04:33.499240" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:04:33.501301" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.498882" elapsed="0.002523"/>
+</kw>
+<arg>${SLIDER_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.121934" elapsed="7.379551"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:33.522466" level="INFO">Waited for Element with selector input[type="range"] at state visible</msg>
+<arg>${SLIDER_INPUT}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.501588" elapsed="0.021020"/>
+</kw>
+<doc>Precondition. Opens the Horizontal Slider page and verifies the slider is
+visible.</doc>
+<status status="PASS" start="2026-07-22T14:04:26.120093" elapsed="7.402607"/>
+</kw>
+<kw name="Choose Random Slider Value" owner="slider">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-07-22T14:04:33.523599" level="INFO">${value} = 3</msg>
+<var>${value}</var>
+<arg>random.randint(${slider_min}, ${slider_max})</arg>
+<arg>modules=random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.523162" elapsed="0.000471"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-07-22T14:04:33.524129" level="INFO">${value} = 3</msg>
+<var>${value}</var>
+<arg>${value}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.523821" elapsed="0.000331"/>
+</kw>
+<return>
+<value>${value}</value>
+<status status="PASS" start="2026-07-22T14:04:33.524206" elapsed="0.000083"/>
+</return>
+<msg time="2026-07-22T14:04:33.524420" level="INFO">${value} = 3</msg>
+<var>${value}</var>
+<doc>Returns a random integer between 1 and 5 (inclusive) as
+the slider target, so the test can store it for verification.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.522938" elapsed="0.001502"/>
+</kw>
+<kw name="Set Slider To Value" owner="slider">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:04:33.525286" level="INFO">Clicks the element 'input[type="range"]'.</msg>
+<arg>${SLIDER_INPUT}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.524994" elapsed="0.035076"/>
+</kw>
+<kw name="Press Keys" owner="Browser">
+<arg>${SLIDER_INPUT}</arg>
+<arg>Home</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.560237" elapsed="0.014172"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-07-22T14:04:33.575000" level="INFO">${presses} = 6</msg>
+<var>${presses}</var>
+<arg>int(${value}) * ${SLIDER_PRESSES_PER_UNIT}</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.574649" elapsed="0.000370"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Press Keys" owner="Browser">
+<arg>${SLIDER_INPUT}</arg>
+<arg>ArrowRight</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.575414" elapsed="0.014327"/>
+</kw>
+<var name="${index}">0</var>
+<status status="PASS" start="2026-07-22T14:04:33.575268" elapsed="0.014535"/>
+</iter>
+<iter>
+<kw name="Press Keys" owner="Browser">
+<arg>${SLIDER_INPUT}</arg>
+<arg>ArrowRight</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.590040" elapsed="0.011993"/>
+</kw>
+<var name="${index}">1</var>
+<status status="PASS" start="2026-07-22T14:04:33.589911" elapsed="0.012176"/>
+</iter>
+<iter>
+<kw name="Press Keys" owner="Browser">
+<arg>${SLIDER_INPUT}</arg>
+<arg>ArrowRight</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.602290" elapsed="0.009631"/>
+</kw>
+<var name="${index}">2</var>
+<status status="PASS" start="2026-07-22T14:04:33.602172" elapsed="0.009818"/>
+</iter>
+<iter>
+<kw name="Press Keys" owner="Browser">
+<arg>${SLIDER_INPUT}</arg>
+<arg>ArrowRight</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.612233" elapsed="0.011043"/>
+</kw>
+<var name="${index}">3</var>
+<status status="PASS" start="2026-07-22T14:04:33.612089" elapsed="0.011250"/>
+</iter>
+<iter>
+<kw name="Press Keys" owner="Browser">
+<arg>${SLIDER_INPUT}</arg>
+<arg>ArrowRight</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.623567" elapsed="0.012918"/>
+</kw>
+<var name="${index}">4</var>
+<status status="PASS" start="2026-07-22T14:04:33.623433" elapsed="0.013154"/>
+</iter>
+<iter>
+<kw name="Press Keys" owner="Browser">
+<arg>${SLIDER_INPUT}</arg>
+<arg>ArrowRight</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.636810" elapsed="0.011397"/>
+</kw>
+<var name="${index}">5</var>
+<status status="PASS" start="2026-07-22T14:04:33.636680" elapsed="0.011631"/>
+</iter>
+<var>${index}</var>
+<value>${presses}</value>
+<status status="PASS" start="2026-07-22T14:04:33.575103" elapsed="0.073269"/>
+</for>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:04:33.679206" level="INFO">Text: ['3']</msg>
+<arg>${SLIDER_VALUE}</arg>
+<arg>==</arg>
+<arg>${value}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.648618" elapsed="0.030661"/>
+</kw>
+<arg>${value}</arg>
+<doc>Moves the slider to 3 and verifies the displayed value matches.
+Implementation note (documented guideline exception): the exercise asks for a mouse drag,
+but a pixel drag cannot deterministically land on an exact value. The slider is therefore
+focused with a mouse click, reset to zero, then stepped to the exact target with keyboard
+events (Browser Library best practice for range inputs).</doc>
+<status status="PASS" start="2026-07-22T14:04:33.524728" elapsed="0.154629"/>
+</kw>
+<kw name="Reset Slider To Zero" owner="slider">
+<kw name="Press Keys" owner="Browser">
+<arg>${SLIDER_INPUT}</arg>
+<arg>Home</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.679764" elapsed="0.012971"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:04:33.704642" level="INFO">Text: ['0']</msg>
+<arg>${SLIDER_VALUE}</arg>
+<arg>==</arg>
+<arg>0</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.692879" elapsed="0.011834"/>
+</kw>
+<doc>Returns the slider to zero (Home key) and verifies "0" is displayed.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.679520" elapsed="0.025262"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:04:33.725715" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.705120" elapsed="0.020733"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.704938" elapsed="0.021020"/>
+</kw>
+<doc>Moves the slider to a randomly chosen value and returns it to zero.
+Precondition keyword: `Open Slider Page`.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:04:26.116828" elapsed="7.609172"/>
+</test>
+<test id="s1-s2-t5" name="Toggle Checkboxes" line="45">
+<kw name="Open Checkboxes Page" owner="checkboxes" type="SETUP">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:04:33.736059" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/283ef2cb-f1f8-4966-8245-d64391fa434c"}</msg>
+<msg time="2026-07-22T14:04:33.801365" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/283ef2cb-f1f8-4966-8245-d64391fa434c"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.735711" elapsed="0.065799"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:04:33.803163" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:04:33.817751" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:04:33.817804" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.801729" elapsed="0.016138"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:04:38.106909" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/checkboxes</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.818034" elapsed="4.289031"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:04:38.107659" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:04:38.109797" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.107269" elapsed="0.002635"/>
+</kw>
+<arg>${CHECKBOXES_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.735519" elapsed="4.374449"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:38.132091" level="INFO">Waited for Element with selector #checkboxes input &gt;&gt; nth=0 at state visible</msg>
+<arg>${CB_FIRST}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.110067" elapsed="0.022147"/>
+</kw>
+<doc>Precondition. Opens the Checkboxes page and verifies the first checkbox is
+visible.</doc>
+<status status="PASS" start="2026-07-22T14:04:33.734248" elapsed="4.398054"/>
+</kw>
+<kw name="Verify Initial Checkbox State" owner="checkboxes">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:38.160661" level="INFO">Wait For Function completed successfully.</msg>
+<arg>${CB_FIRST}</arg>
+<arg>unchecked</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.132757" elapsed="0.028003"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:38.173167" level="INFO">Wait For Function completed successfully.</msg>
+<arg>${CB_SECOND}</arg>
+<arg>checked</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.160906" elapsed="0.012372"/>
+</kw>
+<doc>Verifies the initial state: checkbox 1 unchecked and checkbox 2 checked.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.132483" elapsed="0.040927"/>
+</kw>
+<kw name="Check First Checkbox" owner="checkboxes">
+<kw name="Check Checkbox" owner="Browser">
+<arg>${CB_FIRST}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Checks the checkbox or selects radio button found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.173910" elapsed="0.031837"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:38.219540" level="INFO">Wait For Function completed successfully.</msg>
+<arg>${CB_FIRST}</arg>
+<arg>checked</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.205925" elapsed="0.013704"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:38.229583" level="INFO">Wait For Function completed successfully.</msg>
+<arg>${CB_SECOND}</arg>
+<arg>checked</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.219797" elapsed="0.009860"/>
+</kw>
+<doc>Selects checkbox 1 and verifies both checkboxes are now checked.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.173618" elapsed="0.056099"/>
+</kw>
+<kw name="Deselect All Checkboxes" owner="checkboxes">
+<kw name="Uncheck Checkbox" owner="Browser">
+<arg>${CB_FIRST}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Unchecks the checkbox found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.230029" elapsed="0.056559"/>
+</kw>
+<kw name="Uncheck Checkbox" owner="Browser">
+<arg>${CB_SECOND}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Unchecks the checkbox found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.286786" elapsed="0.049086"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:38.349471" level="INFO">Wait For Function completed successfully.</msg>
+<arg>${CB_FIRST}</arg>
+<arg>unchecked</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.336029" elapsed="0.013542"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:38.364026" level="INFO">Wait For Function completed successfully.</msg>
+<arg>${CB_SECOND}</arg>
+<arg>unchecked</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.349720" elapsed="0.014425"/>
+</kw>
+<doc>Unchecks both checkboxes and verifies all of them are unchecked.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.229840" elapsed="0.134388"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:04:38.383163" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.364853" elapsed="0.018452"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.364574" elapsed="0.018832"/>
+</kw>
+<doc>Verifies the initial checkbox states, selects the first, then clears all.
+Precondition keyword: `Open Checkboxes Page`.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:04:33.730693" elapsed="4.652760"/>
+</test>
+<test id="s1-s2-t6" name="Authenticate With Basic Auth" line="54">
+<kw name="Open Basic Auth Page" owner="basicauth" type="SETUP">
+<kw name="Open Website With Basic Auth" owner="common">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-07-22T14:04:38.392188" level="INFO">${credentials} = {'username': '$username', 'password': '$password'}</msg>
+<var>${credentials}</var>
+<arg>username=$username</arg>
+<arg>password=$password</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.391906" elapsed="0.000306"/>
+</kw>
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:04:38.392914" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/837247ee-0fd3-4063-b7c8-e25e1ad1bd2d"}</msg>
+<msg time="2026-07-22T14:04:38.454431" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/837247ee-0fd3-4063-b7c8-e25e1ad1bd2d"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.392425" elapsed="0.062226"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:04:38.456272" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "httpCredentials": "XXX",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:04:38.469200" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:04:38.469258" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'httpCredentials': 'XXX', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<arg>httpCredentials=${credentials}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.454915" elapsed="0.014434"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:04:41.674897" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/basic_auth</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.469561" elapsed="3.205518"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:04:41.675711" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:04:41.677836" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:04:41.675321" elapsed="0.002607"/>
+</kw>
+<arg>${BASIC_AUTH_URL}</arg>
+<arg>${username}</arg>
+<arg>${password}</arg>
+<doc>As `Open Website`, but supplies HTTP Basic Auth credentials to the browser
+context so that protected resources are reachable without interacting with a native dialog.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.391671" elapsed="3.286351"/>
+</kw>
+<arg>${auth_username}</arg>
+<arg>${auth_password}</arg>
+<doc>Precondition. Opens the Basic Auth page supplying the HTTP Basic credentials via
+the browser context (no native dialog interaction required).
+Business steps: launch browser with credentials -&gt; navigate to the protected URL.</doc>
+<status status="PASS" start="2026-07-22T14:04:38.391323" elapsed="3.286751"/>
+</kw>
+<kw name="Verify Authentication Successful" owner="basicauth">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:04:41.725774" level="INFO">Text: ['Congratulations! You must have the proper credentials.']</msg>
+<arg>${BA_SUCCESS_MESSAGE}</arg>
+<arg>*=</arg>
+<arg>Congratulations</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:41.678518" elapsed="0.047343"/>
+</kw>
+<doc>Verifies the authenticated success message ("Congratulations...") is displayed.</doc>
+<status status="PASS" start="2026-07-22T14:04:41.678239" elapsed="0.047712"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:04:41.748547" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:04:41.726389" elapsed="0.022276"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:04:41.726149" elapsed="0.022609"/>
+</kw>
+<doc>Verifies HTTP Basic authentication succeeds and shows the success page.
+Precondition keyword: `Open Basic Auth Page` (admin/admin credentials).</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:04:38.387646" elapsed="3.361153"/>
+</test>
+<test id="s1-s2-t7" name="Download File From JQuery Menu" line="61">
+<kw name="Open Menu Page" owner="menu" type="SETUP">
+<kw name="Open Website With Downloads" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:04:41.758018" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/8a7cf370-ce88-466a-9beb-05165203237b"}</msg>
+<msg time="2026-07-22T14:04:41.799474" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/8a7cf370-ce88-466a-9beb-05165203237b"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:41.757640" elapsed="0.042060"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:04:41.801992" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:04:41.807553" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:04:41.807615" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<arg>acceptDownloads=${TRUE}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:41.799948" elapsed="0.007720"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:04:46.063343" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/jqueryui/menu</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:04:41.807833" elapsed="4.255670"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:04:46.063974" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:04:46.065988" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.063669" elapsed="0.002394"/>
+</kw>
+<arg>${MENU_URL}</arg>
+<doc>As `Open Website`, but enables file downloads on the browser context so that
+downloaded files can be captured and verified.</doc>
+<status status="PASS" start="2026-07-22T14:04:41.757401" elapsed="4.308718"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:46.087234" level="INFO">Waited for Element with selector text="Enabled" at state visible</msg>
+<arg>${MN_ENABLED}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.066213" elapsed="0.021172"/>
+</kw>
+<doc>Precondition. Opens the jQuery UI Menu page (with downloads enabled) and
+verifies the "Enabled" menu entry is visible.</doc>
+<status status="PASS" start="2026-07-22T14:04:41.757085" elapsed="4.330386"/>
+</kw>
+<kw name="Open Enabled Menu" owner="menu">
+<kw name="Hover" owner="Browser">
+<arg>${MN_ENABLED}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Moves the virtual mouse and scrolls to the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.087885" elapsed="0.042223"/>
+</kw>
+<kw name="Hover" owner="Browser">
+<arg>${MN_DOWNLOADS}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Moves the virtual mouse and scrolls to the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.130343" elapsed="0.350082"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:46.486271" level="INFO">Waited for Element with selector text="Downloads" at state visible</msg>
+<arg>${MN_DOWNLOADS}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.480624" elapsed="0.005763"/>
+</kw>
+<doc>Hovers the "Enabled" menu and its "Downloads" submenu so the download links
+become visible.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.087648" elapsed="0.398853"/>
+</kw>
+<kw name="Choose Random Download Format" owner="menu">
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-07-22T14:04:46.487031" level="INFO">${formats} = ['PDF', 'CSV', 'Excel']</msg>
+<var>${formats}</var>
+<arg>PDF</arg>
+<arg>CSV</arg>
+<arg>Excel</arg>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.486853" elapsed="0.000192"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-07-22T14:04:46.487397" level="INFO">${format} = PDF</msg>
+<var>${format}</var>
+<arg>random.choice($formats)</arg>
+<arg>modules=random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.487115" elapsed="0.000307"/>
+</kw>
+<return>
+<value>${format}</value>
+<status status="PASS" start="2026-07-22T14:04:46.487483" elapsed="0.000089"/>
+</return>
+<msg time="2026-07-22T14:04:46.487678" level="INFO">${format} = PDF</msg>
+<var>${format}</var>
+<doc>Randomly picks one of the PDF/CSV/Excel formats and returns its menu label, so
+the test can store the choice for verification.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.486654" elapsed="0.001044"/>
+</kw>
+<kw name="Download File From Enabled Menu" owner="menu">
+<kw name="Hover" owner="Browser">
+<arg>${MN_ENABLED}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Moves the virtual mouse and scrolls to the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.488090" elapsed="0.040071"/>
+</kw>
+<kw name="Hover" owner="Browser">
+<arg>${MN_DOWNLOADS}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Moves the virtual mouse and scrolls to the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.528320" elapsed="0.050387"/>
+</kw>
+<kw name="Promise To Wait For Download" owner="Browser">
+<msg time="2026-07-22T14:04:46.580824" level="INFO">${download} = &lt;Future at 0x7247337d7830 state=running&gt;</msg>
+<var>${download}</var>
+<tag>BrowserControl</tag>
+<tag>Wait</tag>
+<doc>Returns a promise that waits for next download event on page.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.578858" elapsed="0.002015"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:04:46.581394" level="INFO">Clicks the element 'text="PDF"'.</msg>
+<arg>text="${format}"</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.581050" elapsed="0.609349"/>
+</kw>
+<kw name="Wait For" owner="Browser">
+<msg time="2026-07-22T14:04:47.193985" level="INFO">${file} = {'saveAs': '/tmp/playwright-artifacts-0VfVDN/e841874e-e8d0-402d-b4bd-b09aa4ed0730', 'suggestedFilename': 'menu.pdf', 'state': 'finished', 'downloadID': None}</msg>
+<var>${file}</var>
+<arg>${download}</arg>
+<tag>Wait</tag>
+<doc>Waits for promises to finish and returns results from them.</doc>
+<status status="PASS" start="2026-07-22T14:04:47.190609" elapsed="0.003401"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-07-22T14:04:47.194261" level="INFO" html="true">File '&lt;a href="file:///tmp/playwright-artifacts-0VfVDN/e841874e-e8d0-402d-b4bd-b09aa4ed0730"&gt;/tmp/playwright-artifacts-0VfVDN/e841874e-e8d0-402d-b4bd-b09aa4ed0730&lt;/a&gt;' exists.</msg>
+<arg>${file}[saveAs]</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<status status="PASS" start="2026-07-22T14:04:47.194124" elapsed="0.000163"/>
+</kw>
+<arg>${format}</arg>
+<doc>Opens the Enabled -&gt; Downloads submenu, clicks the PDF entry and verifies
+the corresponding file is downloaded to disk.</doc>
+<status status="PASS" start="2026-07-22T14:04:46.487862" elapsed="0.706482"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:04:47.215456" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:04:47.194771" elapsed="0.020798"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:04:47.194492" elapsed="0.021161"/>
+</kw>
+<doc>Opens the Enabled menu and downloads a randomly chosen PDF/CSV/Excel file.
+Precondition keyword: `Open Menu Page`.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:04:41.753740" elapsed="5.461963"/>
+</test>
+<test id="s1-s2-t8" name="Register Key Presses" line="70">
+<kw name="Open Key Presses Page" owner="keypresses" type="SETUP">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:04:47.224992" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/17e6bfee-096c-476b-8c99-4e075e329707"}</msg>
+<msg time="2026-07-22T14:04:47.270161" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/17e6bfee-096c-476b-8c99-4e075e329707"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:47.224641" elapsed="0.045693"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:04:47.272815" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:04:47.277491" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:04:47.277570" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:47.270577" elapsed="0.007063"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:04:50.710004" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/key_presses</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:04:47.277864" elapsed="3.432373"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:04:50.710918" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:04:50.713768" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.710465" elapsed="0.003388"/>
+</kw>
+<arg>${KEY_PRESSES_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:04:47.224402" elapsed="3.489528"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:50.737476" level="INFO">Waited for Element with selector #target at state visible</msg>
+<arg>${KP_INPUT}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.714091" elapsed="0.023565"/>
+</kw>
+<doc>Precondition. Opens the Key Presses page and verifies the input field is
+visible.</doc>
+<status status="PASS" start="2026-07-22T14:04:47.223237" elapsed="3.514515"/>
+</kw>
+<kw name="Focus Key Input" owner="keypresses">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:04:50.738584" level="INFO">Clicks the element '#target'.</msg>
+<arg>${KP_INPUT}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.738203" elapsed="0.034382"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:04:50.796526" level="INFO">Text: ['']</msg>
+<arg>${KP_RESULT}</arg>
+<arg>==</arg>
+<arg>${EMPTY}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.772838" elapsed="0.023792"/>
+</kw>
+<doc>Clicks the input field and verifies no key has been registered yet (empty
+result).</doc>
+<status status="PASS" start="2026-07-22T14:04:50.737938" elapsed="0.058775"/>
+</kw>
+<kw name="Type Word And Verify Last Key" owner="keypresses">
+<kw name="Type Text" owner="Browser">
+<msg time="2026-07-22T14:04:50.798819" level="INFO">Types the text 'supercalifragilistichespiralidoso' in the given field.</msg>
+<arg>${KP_INPUT}</arg>
+<arg>${word}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.798458" elapsed="0.090273"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:04:50.903728" level="INFO">Text: ['You entered: O']</msg>
+<arg>${KP_RESULT}</arg>
+<arg>==</arg>
+<arg>You entered: ${last_key}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.888887" elapsed="0.014909"/>
+</kw>
+<arg>${key_word_one}</arg>
+<arg>${key_last_one}</arg>
+<doc>Types ${word} into the field and verifies the page reports ${last_key} as the
+last key pressed.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.798129" elapsed="0.105731"/>
+</kw>
+<kw name="Clear Key Input" owner="keypresses">
+<kw name="Clear Text" owner="Browser">
+<arg>${KP_INPUT}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.904186" elapsed="0.011574"/>
+</kw>
+<doc>Clears the input field so a new word can be entered.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.903988" elapsed="0.011866"/>
+</kw>
+<kw name="Type Word And Verify Last Key" owner="keypresses">
+<kw name="Type Text" owner="Browser">
+<msg time="2026-07-22T14:04:50.917350" level="INFO">Types the text 'supercalifragilis' in the given field.</msg>
+<arg>${KP_INPUT}</arg>
+<arg>${word}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.917106" elapsed="0.050992"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:04:50.982697" level="INFO">Text: ['You entered: S']</msg>
+<arg>${KP_RESULT}</arg>
+<arg>==</arg>
+<arg>You entered: ${last_key}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.968259" elapsed="0.014529"/>
+</kw>
+<arg>${key_word_two}</arg>
+<arg>${key_last_two}</arg>
+<doc>Types ${word} into the field and verifies the page reports ${last_key} as the
+last key pressed.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.916877" elapsed="0.065993"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:04:51.001914" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.983275" elapsed="0.018765"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:04:50.983060" elapsed="0.019057"/>
+</kw>
+<doc>Verifies the page reports the correct last-pressed key for two different words.
+Precondition keyword: `Open Key Presses Page`.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:04:47.219709" elapsed="3.782446"/>
+</test>
+<test id="s1-s2-t9" name="Trigger Context Menu" line="80">
+<kw name="Open Context Menu Page" owner="contextmenu" type="SETUP">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:04:51.011672" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/31d76147-03fe-41e7-b803-0b65a08f42fb"}</msg>
+<msg time="2026-07-22T14:04:51.054020" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/31d76147-03fe-41e7-b803-0b65a08f42fb"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:51.011202" elapsed="0.042946"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:04:51.055911" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:04:51.060749" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:04:51.060817" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:51.054341" elapsed="0.006542"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:04:54.288857" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/context_menu</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:04:51.061065" elapsed="3.227932"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:04:54.289620" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:04:54.292024" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.289187" elapsed="0.002925"/>
+</kw>
+<arg>${CONTEXT_MENU_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:04:51.010994" elapsed="3.281179"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:04:54.313281" level="INFO">Waited for Element with selector #hot-spot at state visible</msg>
+<arg>${CM_HOTSPOT}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.292315" elapsed="0.021125"/>
+</kw>
+<doc>Precondition. Opens the Context Menu page and verifies the dashed hot-spot is
+visible.</doc>
+<status status="PASS" start="2026-07-22T14:04:51.009722" elapsed="3.303804"/>
+</kw>
+<kw name="Trigger Context Menu On Hotspot" owner="contextmenu">
+<kw name="Promise To" owner="Browser">
+<msg time="2026-07-22T14:04:54.324594" level="INFO">${alert} = &lt;Future at 0x724733754e60 state=running&gt;</msg>
+<var>${alert}</var>
+<arg>Wait For Alert</arg>
+<arg>action=accept</arg>
+<arg>text=${CM_ALERT_TEXT}</arg>
+<tag>Wait</tag>
+<doc>Wrap a Browser library keyword and make it a promise.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.313957" elapsed="0.010662"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:04:54.324980" level="INFO">Clicks the element '#hot-spot'.</msg>
+<arg>${CM_HOTSPOT}</arg>
+<arg>button=right</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.324728" elapsed="0.048283"/>
+</kw>
+<kw name="Wait For" owner="Browser">
+<arg>${alert}</arg>
+<tag>Wait</tag>
+<doc>Waits for promises to finish and returns results from them.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.373198" elapsed="0.000462"/>
+</kw>
+<doc>Right-clicks the centre of the hot-spot and verifies the browser alert
+"You selected a context menu" appears, then accepts it. `Click` targets the element centre,
+which corresponds to the centre pixel of the dashed box.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.313726" elapsed="0.059991"/>
+</kw>
+<kw name="Verify No Context Menu Outside Hotspot" owner="contextmenu">
+<kw name="Get Viewport Size" owner="Browser">
+<msg time="2026-07-22T14:04:54.375870" level="INFO">View port size received successfully from page.</msg>
+<msg time="2026-07-22T14:04:54.375983" level="INFO">${size} = {'width': 1280, 'height': 720}</msg>
+<var>${size}</var>
+<tag>Assertion</tag>
+<tag>BrowserControl</tag>
+<tag>Getter</tag>
+<doc>Returns the current viewport dimensions.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.374129" elapsed="0.001868"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-07-22T14:04:54.376318" level="INFO">${x} = 1180</msg>
+<var>${x}</var>
+<arg>${size}[width] - 100</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.376092" elapsed="0.000241"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-07-22T14:04:54.376642" level="INFO">${y} = 360</msg>
+<var>${y}</var>
+<arg>int(${size}[height] / 2)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.376404" elapsed="0.000251"/>
+</kw>
+<kw name="Promise To" owner="Browser">
+<msg time="2026-07-22T14:04:54.387396" level="INFO">${alert} = &lt;Future at 0x7247337e7b90 state=running&gt;</msg>
+<var>${alert}</var>
+<arg>Wait For Alert</arg>
+<arg>action=accept</arg>
+<arg>timeout=2s</arg>
+<tag>Wait</tag>
+<doc>Wrap a Browser library keyword and make it a promise.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.376725" elapsed="0.010762"/>
+</kw>
+<kw name="Mouse Move" owner="Browser">
+<msg time="2026-07-22T14:04:54.388756" level="INFO">Moving mouse to x: 1180.0, y: 360.0 coordinates.</msg>
+<arg>${x}</arg>
+<arg>${y}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Instead of selectors command mouse with coordinates.
+The Click commands will leave the virtual mouse on the specified coordinates.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.387724" elapsed="0.004615"/>
+</kw>
+<kw name="Mouse Button" owner="Browser">
+<msg time="2026-07-22T14:04:54.393694" level="INFO">Moving mouse to x: 1180.0, y: 360.0 coordinates.</msg>
+<msg time="2026-07-22T14:04:54.410232" level="INFO">No coordinates where set. Action appears at current position.</msg>
+<msg time="2026-07-22T14:04:54.414169" level="INFO">No coordinates where set. Action appears at current position.</msg>
+<arg>click</arg>
+<arg>${x}</arg>
+<arg>${y}</arg>
+<arg>button=right</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clicks, presses or releases a mouse button.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.392500" elapsed="0.024939"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait For" owner="Browser">
+<msg time="2026-07-22T14:04:56.413543" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/fail-screenshot-1.png" target="_blank"&gt;&lt;img src="browser/screenshot/fail-screenshot-1.png" width="800px"/&gt;&lt;/a&gt;</msg>
+<msg time="2026-07-22T14:04:56.413680" level="INFO">See also file:///home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/playwright-log.txt for additional details.</msg>
+<msg time="2026-07-22T14:04:56.414027" level="FAIL">TimeoutError: page.waitForEvent: Timeout 2000ms exceeded while waiting for event "dialog"
+=========================== logs ===========================
+waiting for event "dialog"
+============================================================</msg>
+<arg>${alert}</arg>
+<tag>Wait</tag>
+<doc>Waits for promises to finish and returns results from them.</doc>
+<status status="FAIL" start="2026-07-22T14:04:54.417881" elapsed="1.997991">TimeoutError: page.waitForEvent: Timeout 2000ms exceeded while waiting for event "dialog"
+=========================== logs ===========================
+waiting for event "dialog"
+============================================================</status>
+</kw>
+<msg time="2026-07-22T14:04:56.415988" level="INFO">${appeared} = False</msg>
+<var>${appeared}</var>
+<arg>Wait For</arg>
+<arg>${alert}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.417614" elapsed="1.998393"/>
+</kw>
+<kw name="Should Not Be True" owner="BuiltIn">
+<arg>${appeared}</arg>
+<arg>A context menu alert appeared outside the hot-spot</arg>
+<doc>Fails if the given condition is true.</doc>
+<status status="PASS" start="2026-07-22T14:04:56.416139" elapsed="0.000333"/>
+</kw>
+<doc>Right-clicks near the right window border (outside the hot-spot) and verifies no
+alert is raised.
+Implementation note (documented guideline exception): Browser Library cannot positively
+assert the absence of a dialog, so a status-checked alert promise is used inside this
+keyword: if the promise resolves, an alert appeared and the check fails.</doc>
+<status status="PASS" start="2026-07-22T14:04:54.373894" elapsed="2.042660"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:04:56.436893" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:04:56.416961" elapsed="0.020097"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:04:56.416733" elapsed="0.020429"/>
+</kw>
+<doc>Verifies right-clicking the hot-spot raises the context-menu alert and that
+right-clicking outside it does not. Precondition keyword: `Open Context Menu Page`.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:04:51.006905" elapsed="5.430306"/>
+</test>
+<test id="s1-s2-t10" name="Handle Entry Ad Modal" line="88">
+<kw name="Open Entry Ad Page" owner="entryad" type="SETUP">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:04:56.448055" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/0944c025-29f7-4471-8557-88d70c0b86ba"}</msg>
+<msg time="2026-07-22T14:04:56.493032" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/0944c025-29f7-4471-8557-88d70c0b86ba"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:56.447689" elapsed="0.045493"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:04:56.495332" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:04:56.500723" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:04:56.500815" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:04:56.493474" elapsed="0.007419"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:04:59.913876" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/entry_ad</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:04:56.501096" elapsed="3.413040"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:04:59.914980" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:04:59.917465" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:04:59.914433" elapsed="0.003155"/>
+</kw>
+<arg>${ENTRY_AD_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:04:56.447440" elapsed="3.470235"/>
+</kw>
+<doc>Precondition. Opens the Entry Ad page (the modal is expected to appear shortly
+after load).</doc>
+<status status="PASS" start="2026-07-22T14:04:56.446029" elapsed="3.471708"/>
+</kw>
+<kw name="Close Modal If Present" owner="entryad">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:05:00.732420" level="INFO">Waited for Element with selector #modal at state visible</msg>
+<arg>${EA_MODAL}</arg>
+<arg>visible</arg>
+<arg>timeout=5s</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:04:59.918572" elapsed="0.814006"/>
+</kw>
+<msg time="2026-07-22T14:05:00.732712" level="INFO">${visible} = True</msg>
+<var>${visible}</var>
+<arg>Wait For Elements State</arg>
+<arg>${EA_MODAL}</arg>
+<arg>visible</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-07-22T14:04:59.918242" elapsed="0.814492"/>
+</kw>
+<if>
+<branch type="IF" condition="${visible}">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:05:00.733464" level="INFO">Clicks the element '.modal-footer p'.</msg>
+<arg>${EA_CLOSE}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:00.733068" elapsed="0.055928"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:05:00.795163" level="INFO">Waited for Element with selector #modal at state hidden</msg>
+<arg>${EA_MODAL}</arg>
+<arg>hidden</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:05:00.789222" elapsed="0.006056"/>
+</kw>
+<status status="PASS" start="2026-07-22T14:05:00.732837" elapsed="0.062506"/>
+</branch>
+<status status="PASS" start="2026-07-22T14:05:00.732808" elapsed="0.062588"/>
+</if>
+<doc>Closes the entry-ad modal if it is displayed and verifies it becomes hidden.
+A status check (allowed inside keywords) tolerates the modal not being shown.</doc>
+<status status="PASS" start="2026-07-22T14:04:59.917979" elapsed="0.877454"/>
+</kw>
+<kw name="Refresh Page And Verify Modal Hidden" owner="entryad">
+<for flavor="IN RANGE">
+<iter>
+<kw name="Reload" owner="Browser">
+<msg time="2026-07-22T14:05:01.141233" level="INFO">Reloaded page with options: {"waitUntil": "load"}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Reloads current active page.</doc>
+<status status="PASS" start="2026-07-22T14:05:00.797012" elapsed="0.344374"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:05:01.165287" level="INFO">Waited for Element with selector #modal at state hidden</msg>
+<arg>${EA_MODAL}</arg>
+<arg>hidden</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:05:01.141557" elapsed="0.023919"/>
+</kw>
+<var name="${index}">0</var>
+<status status="PASS" start="2026-07-22T14:05:00.796909" elapsed="0.368635"/>
+</iter>
+<iter>
+<kw name="Reload" owner="Browser">
+<msg time="2026-07-22T14:05:01.440671" level="INFO">Reloaded page with options: {"waitUntil": "load"}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Reloads current active page.</doc>
+<status status="PASS" start="2026-07-22T14:05:01.165824" elapsed="0.274980"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:05:01.456495" level="INFO">Waited for Element with selector #modal at state hidden</msg>
+<arg>${EA_MODAL}</arg>
+<arg>hidden</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:05:01.440975" elapsed="0.015645"/>
+</kw>
+<var name="${index}">1</var>
+<status status="PASS" start="2026-07-22T14:05:01.165660" elapsed="0.291022"/>
+</iter>
+<iter>
+<kw name="Reload" owner="Browser">
+<msg time="2026-07-22T14:05:01.659172" level="INFO">Reloaded page with options: {"waitUntil": "load"}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Reloads current active page.</doc>
+<status status="PASS" start="2026-07-22T14:05:01.456939" elapsed="0.202383"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:05:01.673923" level="INFO">Waited for Element with selector #modal at state hidden</msg>
+<arg>${EA_MODAL}</arg>
+<arg>hidden</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:05:01.659505" elapsed="0.014584"/>
+</kw>
+<var name="${index}">2</var>
+<status status="PASS" start="2026-07-22T14:05:01.456797" elapsed="0.217369"/>
+</iter>
+<var>${index}</var>
+<value>${times}</value>
+<status status="PASS" start="2026-07-22T14:05:00.796763" elapsed="0.877445"/>
+</for>
+<arg>${3}</arg>
+<doc>Reloads the page ${times} times, verifying after each reload that the modal no
+longer appears.</doc>
+<status status="PASS" start="2026-07-22T14:05:00.796251" elapsed="0.878068"/>
+</kw>
+<kw name="Re Enable Modal" owner="entryad">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:05:01.675089" level="INFO">Clicks the element '#restart-ad'.</msg>
+<arg>${EA_RESTART}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:01.674771" elapsed="0.264041"/>
+</kw>
+<doc>Clicks the "click here" link that re-enables the entry-ad modal.</doc>
+<status status="PASS" start="2026-07-22T14:05:01.674508" elapsed="0.264444"/>
+</kw>
+<kw name="Reload And Verify Modal Displayed" owner="entryad">
+<kw name="Reload" owner="Browser">
+<msg time="2026-07-22T14:05:02.158321" level="INFO">Reloaded page with options: {"waitUntil": "load"}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Reloads current active page.</doc>
+<status status="PASS" start="2026-07-22T14:05:01.939453" elapsed="0.218996"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:05:02.959949" level="INFO">Waited for Element with selector #modal at state visible</msg>
+<arg>${EA_MODAL}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:05:02.158608" elapsed="0.801465"/>
+</kw>
+<doc>Reloads the page once and verifies the modal is displayed again.</doc>
+<status status="PASS" start="2026-07-22T14:05:01.939157" elapsed="1.021001"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:05:02.983877" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:05:02.960656" elapsed="0.023344"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:05:02.960390" elapsed="0.023680"/>
+</kw>
+<doc>Verifies the entry-ad modal can be closed, stays closed on refresh, and can be
+re-enabled so it reappears. Precondition keyword: `Open Entry Ad Page`.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:04:56.442426" elapsed="6.541677"/>
+</test>
+<test id="s1-s2-t11" name="Download File From List" line="98">
+<kw name="Open Download Page" owner="download" type="SETUP">
+<kw name="Open Website With Downloads" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:05:02.992583" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/3683367a-fe29-4cbd-8349-a4352b2309c1"}</msg>
+<msg time="2026-07-22T14:05:03.035941" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/3683367a-fe29-4cbd-8349-a4352b2309c1"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:05:02.992061" elapsed="0.044043"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:05:03.037779" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:05:03.043163" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:05:03.043231" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<arg>acceptDownloads=${TRUE}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:05:03.036326" elapsed="0.006980"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:05:06.809357" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/download</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:05:03.043498" elapsed="3.766149"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:05:06.810420" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:05:06.813559" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:05:06.809914" elapsed="0.003756"/>
+</kw>
+<arg>${DOWNLOAD_URL}</arg>
+<doc>As `Open Website`, but enables file downloads on the browser context so that
+downloaded files can be captured and verified.</doc>
+<status status="PASS" start="2026-07-22T14:05:02.991858" elapsed="3.821897"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:05:06.834878" level="INFO">Waited for Element with selector .example a &gt;&gt; nth=0 at state visible</msg>
+<arg>${DL_LINKS} &gt;&gt; nth=0</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:05:06.813900" elapsed="0.021153"/>
+</kw>
+<doc>Precondition. Opens the File Download page (with downloads enabled) and verifies
+the download links are visible.</doc>
+<status status="PASS" start="2026-07-22T14:05:02.991602" elapsed="3.843547"/>
+</kw>
+<kw name="Choose Random Download Link" owner="download">
+<kw name="Get Element Count" owner="Browser">
+<msg time="2026-07-22T14:05:06.841366" level="INFO">${count} = 143</msg>
+<var>${count}</var>
+<arg>${DL_LINKS}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:06.835726" elapsed="0.005672"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-07-22T14:05:06.841892" level="INFO">${index} = 9</msg>
+<var>${index}</var>
+<arg>random.randint(0, ${count} - 1)</arg>
+<arg>modules=random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-07-22T14:05:06.841542" elapsed="0.000373"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:05:06.868523" level="INFO">Text: ['tmp32f_d56x.txt']</msg>
+<msg time="2026-07-22T14:05:06.868651" level="INFO">${filename} = tmp32f_d56x.txt</msg>
+<var>${filename}</var>
+<arg>${DL_LINKS} &gt;&gt; nth=${index}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:06.842017" elapsed="0.026649"/>
+</kw>
+<return>
+<value>${filename}</value>
+<status status="PASS" start="2026-07-22T14:05:06.868739" elapsed="0.000094"/>
+</return>
+<msg time="2026-07-22T14:05:06.868920" level="INFO">${filename} = tmp32f_d56x.txt</msg>
+<var>${filename}</var>
+<doc>Picks a random file link on the page and returns its displayed filename, so the
+test can store it for verification.</doc>
+<status status="PASS" start="2026-07-22T14:05:06.835404" elapsed="0.033529"/>
+</kw>
+<kw name="Download File And Verify" owner="download">
+<kw name="Promise To Wait For Download" owner="Browser">
+<msg time="2026-07-22T14:05:06.869623" level="INFO">${download} = &lt;Future at 0x7247337577a0 state=pending&gt;</msg>
+<var>${download}</var>
+<tag>BrowserControl</tag>
+<tag>Wait</tag>
+<doc>Returns a promise that waits for next download event on page.</doc>
+<status status="PASS" start="2026-07-22T14:05:06.869323" elapsed="0.000314"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:05:06.869919" level="INFO">Clicks the element '.example a &gt;&gt; text="tmp32f_d56x.txt"'.</msg>
+<arg>${DL_LINKS} &gt;&gt; text="${filename}"</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:06.869707" elapsed="0.216883"/>
+</kw>
+<kw name="Wait For" owner="Browser">
+<msg time="2026-07-22T14:05:07.088456" level="INFO">${file} = {'saveAs': '/tmp/playwright-artifacts-d1R1lx/964a6740-1122-469a-8bbf-300de272dfa3', 'suggestedFilename': 'tmp32f_d56x.txt', 'state': 'finished', 'downloadID': None}</msg>
+<var>${file}</var>
+<arg>${download}</arg>
+<tag>Wait</tag>
+<doc>Waits for promises to finish and returns results from them.</doc>
+<status status="PASS" start="2026-07-22T14:05:07.086863" elapsed="0.001668"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-07-22T14:05:07.089146" level="INFO" html="true">File '&lt;a href="file:///tmp/playwright-artifacts-d1R1lx/964a6740-1122-469a-8bbf-300de272dfa3"&gt;/tmp/playwright-artifacts-d1R1lx/964a6740-1122-469a-8bbf-300de272dfa3&lt;/a&gt;' exists.</msg>
+<arg>${file}[saveAs]</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<status status="PASS" start="2026-07-22T14:05:07.088761" elapsed="0.000492"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${file}[suggestedFilename]</arg>
+<arg>${filename}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-07-22T14:05:07.089515" elapsed="0.000524"/>
+</kw>
+<arg>${filename}</arg>
+<doc>Downloads the file named tmp32f_d56x.txt and verifies it is stored on disk with the
+expected suggested filename.</doc>
+<status status="PASS" start="2026-07-22T14:05:06.869126" elapsed="0.220992"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:05:07.113723" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:05:07.090712" elapsed="0.023202"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:05:07.090406" elapsed="0.023636"/>
+</kw>
+<doc>Downloads a randomly chosen file from the download page and verifies it on disk.
+Precondition keyword: `Open Download Page`.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:05:02.988755" elapsed="4.125349"/>
+</test>
+<test id="s1-s2-t12" name="Format Editor Text As Bold" line="106">
+<kw name="Open TinyMCE Page" owner="tinymce" type="SETUP">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:05:07.126102" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/7bfd93fe-4a23-4243-bd6a-4366255b8550"}</msg>
+<msg time="2026-07-22T14:05:07.179456" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/7bfd93fe-4a23-4243-bd6a-4366255b8550"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:05:07.125516" elapsed="0.054149"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:05:07.182461" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:05:07.189266" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:05:07.189414" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:05:07.179979" elapsed="0.009544"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:05:10.576720" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/tinymce</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:05:07.189884" elapsed="3.386970"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:05:10.577347" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:05:10.579299" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.577014" elapsed="0.002476"/>
+</kw>
+<arg>${TINYMCE_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:05:07.125195" elapsed="3.454382"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:05:10.648511" level="INFO">Waited for Element with selector iframe[id="mce_0_ifr"] &gt;&gt;&gt; body#tinymce at state visible</msg>
+<arg>${TM_EDITOR_BODY}</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.579714" elapsed="0.068981"/>
+</kw>
+<kw name="Wait For Function" owner="Browser">
+<msg time="2026-07-22T14:05:10.671749" level="INFO">Wait For Function completed successfully.</msg>
+<arg>() =&gt; window.tinymce &amp;&amp; window.tinymce.activeEditor &amp;&amp; window.tinymce.activeEditor.initialized === true</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Polls JavaScript expression or function in browser until it returns a (JavaScript) truthy value.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.648905" elapsed="0.023009"/>
+</kw>
+<doc>Precondition. Opens the TinyMCE page, verifies the editor body (inside the
+iframe) is visible and waits until TinyMCE has finished initialising. The wait is required
+because the editor completes its (read-only) initialisation asynchronously after load and,
+if content is entered before that, TinyMCE resets the body back to its default text.</doc>
+<status status="PASS" start="2026-07-22T14:05:07.123886" elapsed="3.548126"/>
+</kw>
+<kw name="Generate Random Text" owner="common">
+<kw name="Generate Random String" owner="String">
+<msg time="2026-07-22T14:05:10.673615" level="INFO">${text} = XErkWUZzxrPeknIAGdSwNEzlHUYwTiqJzYerEKgQStkzMAbaBHQSClrHcQwFIhvolNPwYkmLPAvELjcGCkEkquhEqTorlIJEjhAs</msg>
+<var>${text}</var>
+<arg>${length}</arg>
+<arg>[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.673269" elapsed="0.000435"/>
+</kw>
+<return>
+<value>${text}</value>
+<status status="PASS" start="2026-07-22T14:05:10.673768" elapsed="0.000084"/>
+</return>
+<msg time="2026-07-22T14:05:10.673957" level="INFO">${text} = XErkWUZzxrPeknIAGdSwNEzlHUYwTiqJzYerEKgQStkzMAbaBHQSClrHcQwFIhvolNPwYkmLPAvELjcGCkEkquhEqTorlIJEjhAs</msg>
+<var>${text}</var>
+<arg>100</arg>
+<doc>Returns a random alphabetic string of ${length} characters. Used wherever a
+test needs arbitrary business text (for example editor content or an upload payload).</doc>
+<status status="PASS" start="2026-07-22T14:05:10.672979" elapsed="0.001002"/>
+</kw>
+<kw name="Enter Editor Text" owner="tinymce">
+<kw name="Enable Editor Editing" owner="tinymce">
+<kw name="Evaluate JavaScript" owner="Browser">
+<msg time="2026-07-22T14:05:10.680600" level="INFO">JavaScript executed successfully.</msg>
+<arg>${None}</arg>
+<arg>() =&gt; { const d = document.querySelector('#mce_0_ifr').contentDocument; d.designMode = 'on'; d.body.contentEditable = 'true'; }</arg>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Executes given javascript on the selected element(s) or on page.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.674715" elapsed="0.005976"/>
+</kw>
+<doc>Documented environment work-around: the demo site serves TinyMCE through Tiny
+Cloud, which loads the editor read-only on this unregistered domain (a warning notification
+is shown and native/API edits are otherwise reverted). Editing is re-enabled at the DOM
+level so the editor can be driven from the front-end with real keyboard input as the
+exercise intends. It is asserted immediately before each interaction because TinyMCE
+re-applies read-only once it finishes initialising after the page load.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.674514" elapsed="0.006238"/>
+</kw>
+<kw name="Press Keys" owner="Browser">
+<arg>${TM_EDITOR_BODY}</arg>
+<arg>Control+a</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.680838" elapsed="0.017617"/>
+</kw>
+<kw name="Press Keys" owner="Browser">
+<arg>${TM_EDITOR_BODY}</arg>
+<arg>Delete</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.698659" elapsed="0.013981"/>
+</kw>
+<kw name="Type Text" owner="Browser">
+<msg time="2026-07-22T14:05:10.713350" level="INFO">Types the text 'XErkWUZzxrPeknIAGdSwNEzlHUYwTiqJzYerEKgQStkzMAbaBHQSClrHcQwFIhvolNPwYkmLPAvELjcGCkEkquhEqTorlIJEjhAs' in the given field.</msg>
+<arg>${TM_EDITOR_BODY}</arg>
+<arg>${text}</arg>
+<arg>clear=${FALSE}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.712811" elapsed="0.238827"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:05:10.973805" level="INFO">Text: ['XErkWUZzxrPeknIAGdSwNEzlHUYwTiqJzYerEKgQStkzMAbaBHQSClrHcQwFIhvolNPwYkmLPAvELjcGCkEkquhEqTorlIJEjhAs']</msg>
+<arg>${TM_EDITOR_BODY}</arg>
+<arg>==</arg>
+<arg>${text}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.951821" elapsed="0.022078"/>
+</kw>
+<arg>${text}</arg>
+<doc>Clears the editor and types XErkWUZzxrPeknIAGdSwNEzlHUYwTiqJzYerEKgQStkzMAbaBHQSClrHcQwFIhvolNPwYkmLPAvELjcGCkEkquhEqTorlIJEjhAs into the TinyMCE iframe body, then verifies
+the text is displayed.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.674176" elapsed="0.299820"/>
+</kw>
+<kw name="Make Editor Text Bold" owner="tinymce">
+<kw name="Enable Editor Editing" owner="tinymce">
+<kw name="Evaluate JavaScript" owner="Browser">
+<msg time="2026-07-22T14:05:10.978507" level="INFO">JavaScript executed successfully.</msg>
+<arg>${None}</arg>
+<arg>() =&gt; { const d = document.querySelector('#mce_0_ifr').contentDocument; d.designMode = 'on'; d.body.contentEditable = 'true'; }</arg>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Executes given javascript on the selected element(s) or on page.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.974639" elapsed="0.003984"/>
+</kw>
+<doc>Documented environment work-around: the demo site serves TinyMCE through Tiny
+Cloud, which loads the editor read-only on this unregistered domain (a warning notification
+is shown and native/API edits are otherwise reverted). Editing is re-enabled at the DOM
+level so the editor can be driven from the front-end with real keyboard input as the
+exercise intends. It is asserted immediately before each interaction because TinyMCE
+re-applies read-only once it finishes initialising after the page load.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.974492" elapsed="0.004214"/>
+</kw>
+<kw name="Press Keys" owner="Browser">
+<arg>${TM_EDITOR_BODY}</arg>
+<arg>Control+a</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.978814" elapsed="0.014899"/>
+</kw>
+<kw name="Press Keys" owner="Browser">
+<arg>${TM_EDITOR_BODY}</arg>
+<arg>Control+b</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.993875" elapsed="0.021971"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:05:11.025634" level="INFO">Waited for Element with selector iframe[id="mce_0_ifr"] &gt;&gt;&gt; :is(strong, b) at state attached</msg>
+<arg>${TM_BOLD_TEXT}</arg>
+<arg>attached</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:05:11.016056" elapsed="0.009681"/>
+</kw>
+<doc>Selects all editor text and applies bold with CTRL+B, then verifies a bold
+element now wraps the content.</doc>
+<status status="PASS" start="2026-07-22T14:05:10.974191" elapsed="0.051659"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:05:11.043999" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:05:11.026320" elapsed="0.017791"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:05:11.026064" elapsed="0.018135"/>
+</kw>
+<doc>Enters random 100-character text in the TinyMCE editor and applies bold
+formatting. Precondition keyword: `Open TinyMCE Page`.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:05:07.120092" elapsed="3.924150"/>
+</test>
+<test id="s1-s2-t13" name="Open Random Status Code" line="115">
+<kw name="Open Status Codes Page" owner="statuscodes" type="SETUP">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:05:11.053160" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/777860aa-5780-41d1-ae5c-80d209016e94"}</msg>
+<msg time="2026-07-22T14:05:11.117127" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/777860aa-5780-41d1-ae5c-80d209016e94"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:05:11.052749" elapsed="0.064651"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:05:11.119545" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:05:11.131949" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:05:11.132000" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:05:11.117690" elapsed="0.014360"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:05:17.522700" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/status_codes</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:05:11.132193" elapsed="6.390684"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:05:17.523460" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:05:17.525262" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.523059" elapsed="0.002316"/>
+</kw>
+<arg>${STATUS_CODES_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:05:11.052439" elapsed="6.473022"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:05:17.544131" level="INFO">Waited for Element with selector .example a &gt;&gt; nth=0 at state visible</msg>
+<arg>${SC_LINKS} &gt;&gt; nth=0</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.525597" elapsed="0.018656"/>
+</kw>
+<doc>Precondition. Opens the Status Codes page and verifies the status-code links are
+visible.</doc>
+<status status="PASS" start="2026-07-22T14:05:11.051046" elapsed="6.493291"/>
+</kw>
+<kw name="Choose Random Status Code" owner="statuscodes">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-07-22T14:05:17.545049" level="INFO">${code} = 200</msg>
+<var>${code}</var>
+<arg>random.choice($status_codes)</arg>
+<arg>modules=random</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.544771" elapsed="0.000295"/>
+</kw>
+<return>
+<value>${code}</value>
+<status status="PASS" start="2026-07-22T14:05:17.545103" elapsed="0.000050"/>
+</return>
+<msg time="2026-07-22T14:05:17.545252" level="INFO">${code} = 200</msg>
+<var>${code}</var>
+<doc>Returns a random status code from the configured list, so the test can store it
+for verification.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.544549" elapsed="0.000717"/>
+</kw>
+<kw name="Open Status Code" owner="statuscodes">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:05:17.545824" level="INFO">Clicks the element '.example a &gt;&gt; text="200"'.</msg>
+<arg>${SC_LINKS} &gt;&gt; text="${code}"</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.545583" elapsed="0.265042"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:05:17.848862" level="INFO">Text: ['This page returned a 200 status code.\n\nFor a definition and common list of HTTP status codes, go here']</msg>
+<arg>${SC_RESULT}</arg>
+<arg>*=</arg>
+<arg>${code}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.810802" elapsed="0.038130"/>
+</kw>
+<arg>${code}</arg>
+<doc>Clicks the 200 link and verifies the resulting page reports the same HTTP
+status code in its content.
+Implementation note: the status is verified via the front-end message ("This page returned a
+NNN status code."), since the guidelines require interacting with the web front-end only.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.545403" elapsed="0.303595"/>
+</kw>
+<kw name="Close Website" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:05:17.869299" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.849421" elapsed="0.020011"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.849177" elapsed="0.020343"/>
+</kw>
+<doc>Opens a randomly chosen HTTP status-code page and verifies the reported code.
+Precondition keyword: `Open Status Codes Page`.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:05:11.048404" elapsed="6.821151"/>
+</test>
+<test id="s1-s2-t14" name="Upload File Using Form" line="123">
+<kw name="Prepare Upload Test" type="SETUP">
+<kw name="Open Upload Page" owner="upload">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:05:17.880055" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/d9b60a9e-a010-439a-aec1-a02e892c1a5c"}</msg>
+<msg time="2026-07-22T14:05:17.923653" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/d9b60a9e-a010-439a-aec1-a02e892c1a5c"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.879715" elapsed="0.044086"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:05:17.925319" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:05:17.930266" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:05:17.930326" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.923985" elapsed="0.006387"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:05:25.614935" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/upload</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.930594" elapsed="7.684545"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:05:25.615759" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:05:25.618975" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.615351" elapsed="0.003734"/>
+</kw>
+<arg>${UPLOAD_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.879529" elapsed="7.739649"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:05:25.640709" level="INFO">Waited for Element with selector #file-upload at state attached</msg>
+<arg>${UP_FILE_INPUT}</arg>
+<arg>attached</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.619360" elapsed="0.021514"/>
+</kw>
+<doc>Precondition. Opens the File Upload page and verifies the file input is present.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.878565" elapsed="7.762405"/>
+</kw>
+<kw name="Create Upload File" owner="upload">
+<kw name="Generate Random Text" owner="common">
+<kw name="Generate Random String" owner="String">
+<msg time="2026-07-22T14:05:25.642527" level="INFO">${text} = cVMfmTqbBfEJjZhcXDumfohnbJaMYTehKTSFTACxkLYiVLkFVHnomNReFTwspEQVTlwctNdwcYBUpVfwaScSOhDkjShibfwaCbAW</msg>
+<var>${text}</var>
+<arg>${length}</arg>
+<arg>[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.642291" elapsed="0.000259"/>
+</kw>
+<return>
+<value>${text}</value>
+<status status="PASS" start="2026-07-22T14:05:25.642598" elapsed="0.000060"/>
+</return>
+<msg time="2026-07-22T14:05:25.642761" level="INFO">${content} = cVMfmTqbBfEJjZhcXDumfohnbJaMYTehKTSFTACxkLYiVLkFVHnomNReFTwspEQVTlwctNdwcYBUpVfwaScSOhDkjShibfwaCbAW</msg>
+<var>${content}</var>
+<arg>100</arg>
+<doc>Returns a random alphabetic string of ${length} characters. Used wherever a
+test needs arbitrary business text (for example editor content or an upload payload).</doc>
+<status status="PASS" start="2026-07-22T14:05:25.642064" elapsed="0.000718"/>
+</kw>
+<kw name="Generate Random String" owner="String">
+<msg time="2026-07-22T14:05:25.643021" level="INFO">${name} = rnWCGxgG</msg>
+<var>${name}</var>
+<arg>8</arg>
+<arg>[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.642875" elapsed="0.000167"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-07-22T14:05:25.643412" level="INFO">${path} = /home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_rnWCGxgG.txt</msg>
+<var>${path}</var>
+<arg>${OUTPUT_DIR}/upload_${name}.txt</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.643136" elapsed="0.000514"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<msg time="2026-07-22T14:05:25.644024" level="INFO" html="true">Created file '&lt;a href="file:///home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_rnWCGxgG.txt"&gt;/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_rnWCGxgG.txt&lt;/a&gt;'.</msg>
+<arg>${path}</arg>
+<arg>${content}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.643788" elapsed="0.000267"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-07-22T14:05:25.644237" level="INFO" html="true">File '&lt;a href="file:///home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_rnWCGxgG.txt"&gt;/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_rnWCGxgG.txt&lt;/a&gt;' exists.</msg>
+<arg>${path}</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.644127" elapsed="0.000132"/>
+</kw>
+<return>
+<value>${path}</value>
+<status status="PASS" start="2026-07-22T14:05:25.644286" elapsed="0.000041"/>
+</return>
+<msg time="2026-07-22T14:05:25.644398" level="INFO">${path} = /home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_rnWCGxgG.txt</msg>
+<var>${path}</var>
+<doc>Creates a temporary file containing 100 random characters and returns its
+absolute path. The caller is responsible for removing it in the postcondition.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.641171" elapsed="0.003239"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-07-22T14:05:25.645064" level="INFO">${UPLOAD_FILE_PATH} = /home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_rnWCGxgG.txt</msg>
+<arg>${UPLOAD_FILE_PATH}</arg>
+<arg>${path}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.644491" elapsed="0.000600"/>
+</kw>
+<doc>Reusable precondition for the upload tests. Opens the upload page and creates a
+temporary file with random content, exposing its path as ${UPLOAD_FILE_PATH} for both the
+test body and the teardown.
+Business steps: open upload page -&gt; create random file -&gt; publish its path to the test scope.</doc>
+<status status="PASS" start="2026-07-22T14:05:17.878287" elapsed="7.766842"/>
+</kw>
+<kw name="Upload File Via Form" owner="upload">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-07-22T14:05:25.645974" level="INFO">${name} = upload_rnWCGxgG.txt</msg>
+<var>${name}</var>
+<arg>os.path.basename(r"${path}")</arg>
+<arg>modules=os</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.645748" elapsed="0.000243"/>
+</kw>
+<kw name="Upload File By Selector" owner="Browser">
+<arg>${UP_FILE_INPUT}</arg>
+<arg>${path}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Uploads file from ``path`` to file input element matched by selector.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.646069" elapsed="0.017275"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-07-22T14:05:25.663808" level="INFO">Clicks the element '#file-submit'.</msg>
+<arg>${UP_SUBMIT}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.663493" elapsed="0.337257"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:05:26.042066" level="INFO">Text: ['upload_rnWCGxgG.txt']</msg>
+<arg>${UP_RESULT}</arg>
+<arg>==</arg>
+<arg>${name}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:26.000905" elapsed="0.041235"/>
+</kw>
+<arg>${UPLOAD_FILE_PATH}</arg>
+<doc>Uploads ${path} using the standard "Choose File" + "Upload" buttons and verifies
+the success page shows the uploaded filename.</doc>
+<status status="PASS" start="2026-07-22T14:05:25.645569" elapsed="0.396638"/>
+</kw>
+<kw name="Run Keywords" owner="BuiltIn" type="TEARDOWN">
+<kw name="Remove File" owner="OperatingSystem">
+<msg time="2026-07-22T14:05:26.042955" level="INFO" html="true">Removed file '&lt;a href="file:///home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_rnWCGxgG.txt"&gt;/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_rnWCGxgG.txt&lt;/a&gt;'.</msg>
+<arg>${UPLOAD_FILE_PATH}</arg>
+<doc>Removes a file with the given path.</doc>
+<status status="PASS" start="2026-07-22T14:05:26.042794" elapsed="0.000224"/>
+</kw>
+<kw name="Close Website" owner="common">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:05:26.060152" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:05:26.043315" elapsed="0.017127"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:05:26.043142" elapsed="0.017457"/>
+</kw>
+<arg>Remove File</arg>
+<arg>${UPLOAD_FILE_PATH}</arg>
+<arg>AND</arg>
+<arg>Close Website</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-07-22T14:05:26.042417" elapsed="0.018249"/>
+</kw>
+<doc>Uploads a generated file via the standard Choose File + Upload buttons.
+Precondition keyword: `Prepare Upload Test`. Postcondition removes the temp file.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:05:17.874849" elapsed="8.185871"/>
+</test>
+<test id="s1-s2-t15" name="Upload File Using Drag And Drop" line="130">
+<kw name="Prepare Upload Test" type="SETUP">
+<kw name="Open Upload Page" owner="upload">
+<kw name="Open Website" owner="common">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-22T14:05:26.070130" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/de040235-31f7-4fd8-bb40-fdfe5dcd2533"}</msg>
+<msg time="2026-07-22T14:05:26.112617" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/browser/traces/temp/de040235-31f7-4fd8-bb40-fdfe5dcd2533"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:05:26.069773" elapsed="0.042997"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-07-22T14:05:26.114509" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-07-22T14:05:26.118844" level="INFO">Successfully created context. </msg>
+<msg time="2026-07-22T14:05:26.118905" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-07-22T14:05:26.112962" elapsed="0.005996"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-22T14:05:29.510109" level="INFO">Successfully initialized new page object and opened url: https://the-internet.herokuapp.com/upload</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-22T14:05:26.119143" elapsed="3.391146"/>
+</kw>
+<kw name="Wait For Load State" owner="Browser">
+<msg time="2026-07-22T14:05:29.510822" level="INFO">Waiting page load to state to receive load in 15000.0</msg>
+<msg time="2026-07-22T14:05:29.512393" level="INFO">Load state load got in 15000</msg>
+<arg>load</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits that the page reaches the required load state.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.510486" elapsed="0.001988"/>
+</kw>
+<arg>${UPLOAD_URL}</arg>
+<doc>Business precondition helper. Starts an isolated browser, context and page and
+navigates to ${url}, then waits until the document is fully loaded.
+Business steps: start browser -&gt; open context -&gt; open page -&gt; load ${url}.</doc>
+<status status="PASS" start="2026-07-22T14:05:26.069581" elapsed="3.442969"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-22T14:05:29.531552" level="INFO">Waited for Element with selector #file-upload at state attached</msg>
+<arg>${UP_FILE_INPUT}</arg>
+<arg>attached</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.512668" elapsed="0.019058"/>
+</kw>
+<doc>Precondition. Opens the File Upload page and verifies the file input is present.</doc>
+<status status="PASS" start="2026-07-22T14:05:26.068648" elapsed="3.463174"/>
+</kw>
+<kw name="Create Upload File" owner="upload">
+<kw name="Generate Random Text" owner="common">
+<kw name="Generate Random String" owner="String">
+<msg time="2026-07-22T14:05:29.533373" level="INFO">${text} = VTioxcKBtQfuWaTWMEKMbCDyOkkOAuxehrxhnciqICETdytpmixtQoEZxQnJRZOUCLVcmFseYgVbbfxBltNDmQplmeloOjOiCcsS</msg>
+<var>${text}</var>
+<arg>${length}</arg>
+<arg>[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.533149" elapsed="0.000246"/>
+</kw>
+<return>
+<value>${text}</value>
+<status status="PASS" start="2026-07-22T14:05:29.533606" elapsed="0.000089"/>
+</return>
+<msg time="2026-07-22T14:05:29.533805" level="INFO">${content} = VTioxcKBtQfuWaTWMEKMbCDyOkkOAuxehrxhnciqICETdytpmixtQoEZxQnJRZOUCLVcmFseYgVbbfxBltNDmQplmeloOjOiCcsS</msg>
+<var>${content}</var>
+<arg>100</arg>
+<doc>Returns a random alphabetic string of ${length} characters. Used wherever a
+test needs arbitrary business text (for example editor content or an upload payload).</doc>
+<status status="PASS" start="2026-07-22T14:05:29.532925" elapsed="0.000895"/>
+</kw>
+<kw name="Generate Random String" owner="String">
+<msg time="2026-07-22T14:05:29.534047" level="INFO">${name} = yhQyvVFv</msg>
+<var>${name}</var>
+<arg>8</arg>
+<arg>[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.533913" elapsed="0.000148"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-07-22T14:05:29.534312" level="INFO">${path} = /home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_yhQyvVFv.txt</msg>
+<var>${path}</var>
+<arg>${OUTPUT_DIR}/upload_${name}.txt</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.534129" elapsed="0.000197"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<msg time="2026-07-22T14:05:29.534581" level="INFO" html="true">Created file '&lt;a href="file:///home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_yhQyvVFv.txt"&gt;/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_yhQyvVFv.txt&lt;/a&gt;'.</msg>
+<arg>${path}</arg>
+<arg>${content}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.534390" elapsed="0.000220"/>
+</kw>
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-07-22T14:05:29.534773" level="INFO" html="true">File '&lt;a href="file:///home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_yhQyvVFv.txt"&gt;/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_yhQyvVFv.txt&lt;/a&gt;' exists.</msg>
+<arg>${path}</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.534681" elapsed="0.000119"/>
+</kw>
+<return>
+<value>${path}</value>
+<status status="PASS" start="2026-07-22T14:05:29.534841" elapsed="0.000039"/>
+</return>
+<msg time="2026-07-22T14:05:29.534942" level="INFO">${path} = /home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_yhQyvVFv.txt</msg>
+<var>${path}</var>
+<doc>Creates a temporary file containing 100 random characters and returns its
+absolute path. The caller is responsible for removing it in the postcondition.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.532037" elapsed="0.002916"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-07-22T14:05:29.536019" level="INFO">${UPLOAD_FILE_PATH} = /home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_yhQyvVFv.txt</msg>
+<arg>${UPLOAD_FILE_PATH}</arg>
+<arg>${path}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.535047" elapsed="0.001015"/>
+</kw>
+<doc>Reusable precondition for the upload tests. Opens the upload page and creates a
+temporary file with random content, exposing its path as ${UPLOAD_FILE_PATH} for both the
+test body and the teardown.
+Business steps: open upload page -&gt; create random file -&gt; publish its path to the test scope.</doc>
+<status status="PASS" start="2026-07-22T14:05:26.068388" elapsed="3.467723"/>
+</kw>
+<kw name="Upload File Via Drag And Drop" owner="upload">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-07-22T14:05:29.537018" level="INFO">${name} = upload_yhQyvVFv.txt</msg>
+<var>${name}</var>
+<arg>os.path.basename(r"${path}")</arg>
+<arg>modules=os</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.536788" elapsed="0.000245"/>
+</kw>
+<kw name="Upload File By Selector" owner="Browser">
+<arg>${UP_DROPZONE_INPUT}</arg>
+<arg>${path}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Uploads file from ``path`` to file input element matched by selector.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.537107" elapsed="0.014346"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-22T14:05:29.577745" level="INFO">Text: ['upload_yhQyvVFv.txt']</msg>
+<arg>${UP_DROPZONE_FILENAME}</arg>
+<arg>*=</arg>
+<arg>${name}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.551595" elapsed="0.026219"/>
+</kw>
+<arg>${UPLOAD_FILE_PATH}</arg>
+<doc>Uploads ${path} through the drag &amp; drop zone (the Browser Library-supported
+equivalent of a drag&amp;drop upload) and verifies the filename preview shows the uploaded file.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.536577" elapsed="0.041306"/>
+</kw>
+<kw name="Run Keywords" owner="BuiltIn" type="TEARDOWN">
+<kw name="Remove File" owner="OperatingSystem">
+<msg time="2026-07-22T14:05:29.578517" level="INFO" html="true">Removed file '&lt;a href="file:///home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_yhQyvVFv.txt"&gt;/home/oleg/PyCharmProjects/robot_browser/results/2026_07_22__14_04_10/upload_yhQyvVFv.txt&lt;/a&gt;'.</msg>
+<arg>${UPLOAD_FILE_PATH}</arg>
+<doc>Removes a file with the given path.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.578332" elapsed="0.000224"/>
+</kw>
+<kw name="Close Website" owner="common">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-22T14:05:29.595848" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.578828" elapsed="0.017153"/>
+</kw>
+<doc>Postcondition helper. Closes every browser opened during the test, restoring
+the initial (no-session) state of the SUT client and freeing any temporary download files.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.578670" elapsed="0.017383"/>
+</kw>
+<arg>Remove File</arg>
+<arg>${UPLOAD_FILE_PATH}</arg>
+<arg>AND</arg>
+<arg>Close Website</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-07-22T14:05:29.578048" elapsed="0.018045"/>
+</kw>
+<doc>Uploads a generated file via the drag &amp; drop zone. This case is split from the
+form-upload case so each test keeps a single objective (atomicity), as the guidelines
+require; the Exercises list both methods under one case.
+Precondition keyword: `Prepare Upload Test`. Postcondition removes the temp file.</doc>
+<tag>the_internet</tag>
+<status status="PASS" start="2026-07-22T14:05:26.065017" elapsed="3.531112"/>
+</test>
+<doc>"The Internet" (herokuapp) portal test suite. Each test is atomic and independent:
+it opens its own browser session in the precondition (`[Setup]`) and closes it in
+the postcondition (`[Teardown]`). All business logic lives in the imported Page
+Objects; the test cases only describe the business flow.</doc>
+<status status="PASS" start="2026-07-22T14:04:13.962565" elapsed="75.637903"/>
+</suite>
+<status status="PASS" start="2026-07-22T14:04:10.633310" elapsed="78.971272"/>
+</suite>
+<statistics>
+<total>
+<stat pass="17" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="2" fail="0" skip="0">saucedemo</stat>
+<stat pass="15" fail="0" skip="0">the_internet</stat>
+</tag>
+<suite>
+<stat name="Test" id="s1" pass="17" fail="0" skip="0">Test</stat>
+<stat name="Saucedemo" id="s1-s1" pass="2" fail="0" skip="0">Test.Saucedemo</stat>
+<stat name="Theinternet" id="s1-s2" pass="15" fail="0" skip="0">Test.Theinternet</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
